@@ -21,14 +21,16 @@
 | [Starlette](https://starlette.dev/) | HTTP endpoints for records, audio uploads, transcription jobs, and reflection threads. |
 | [Granian](https://github.com/emmett-framework/granian) | ASGI server for the Starlette application. |
 | [SQLite3 / Python `sqlite3`](https://docs.python.org/3/library/sqlite3.html) | Store dream records, revisions, job states, transcripts, summaries, and conversation turns. |
-| [OpenAI Python SDK](https://github.com/openai/openai-python) | Call the two OpenAI APIs below from the server; its automatically installed dependencies are omitted. |
+| [OpenAI Python SDK](https://github.com/openai/openai-python) | Call the OpenAI APIs below from the server; its automatically installed dependencies are omitted. |
 | [OpenAI Audio Transcriptions API](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) | Convert recorded dream audio to editable text; `gpt-4o-mini-transcribe` is a candidate model. |
 | [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) | Generate optional summaries, tags, and private reflection responses. |
 
-## Conditional Dependency
+## Conditional Dependencies for the A → D → C Expansion
 
 | Add only if needed | Use |
 | --- | --- |
-| [sqlite-vector](https://github.com/sqliteai/sqlite-vector) | Vector retrieval for a later history-search or pattern-finding scope. Arc A and Arc C do not require it. |
+| [OpenAI Images API](https://developers.openai.com/api/reference/resources/images/methods/generate) | Generate a visual for Arc D, if that stretch goal is adopted. |
+| [OpenAI Embeddings API](https://developers.openai.com/api/reference/resources/embeddings/methods/create) | Turn dream text into vectors for Arc C semantic matching, if vector retrieval is chosen. |
+| [sqlite-vector](https://github.com/sqliteai/sqlite-vector) | Search those vectors in SQLite3 for Arc C, if vector retrieval is chosen. |
 
 The iOS app sends audio and reflection requests to the Python back end; only the server holds the OpenAI API key. Packages installed automatically as dependencies of the listed tools are intentionally omitted. See [[Project Architecture and Features]] for the proposed workflow and the remaining decisions.

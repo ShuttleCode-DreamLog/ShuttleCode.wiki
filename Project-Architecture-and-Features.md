@@ -1,79 +1,78 @@
 # Project Architecture and Features
 
-> Status: design proposal based on E-A, E-C, E-D, and the Arc A/Arc C scope in the local `EGMScoping.md` source (excluded from the published wiki). The native iOS constraint and SQLite3 come from the team's stated stack. Python + Starlette + Granian and the external AI APIs are recommendations; no application implementation is present yet.
+> Status: proposed implementation based on the current local `EGMScoping.md`. The native iOS and SQLite3 constraints come from the team; Python + Starlette + Granian and the external APIs are proposed choices. No application code or final base scope is confirmed.
 
 ## Elevator Pitch
 
-DreamLog is a private, voice-first dream journal. A user saves an original dream account, revisits it later, and may optionally generate a transcript, summary, or reflection. Saving the dream must work even when AI processing fails.
+DreamLog is a private, voice-first dream journal. A user can save an original dream account, return to it, and optionally ask AI to organize or reflect on it. Creative visuals and evidence-backed recurring patterns extend that history without changing the original account.
 
-## Scope Used for the Plan
+## Scope in the Current EGM Scoping Document
 
-- **E-A:** Preserve dreams people care about; interview frequencies are not proof of app demand.
-- **E-C/E-D:** Build capture and journal first, keep original records separate from AI output, and support optional reflection with inspectable context. Forum, patterns, sleep integration, images, and video are later features.
-- **Arc A:** Voice recording, recoverable transcription, and organized output form the initial workflow.
-- **Arc C:** A resumable supportive conversation about a selected dream is the proposed first stretch goal. It uses that dream and its thread; permitted-history retrieval is a later scope.
+The current E-E output sets target capacity **T = 5** rigorous features. It reports three **alternative** bases, and every one exceeds T:
+
+| Base | Story arc | Score | Rigorous nodes |
+| --- | --- | ---: | ---: |
+| C | Compare dream history, find recurring patterns, inspect evidence | 35.0 | 6 |
+| B | Explore contrasting AI perspectives in a continuing forum discussion | 20.0 | 6 |
+| A | Capture a dream, organize its account, and continue personal reflection | 16.7 | 10 |
+
+For an **A-based route**, the supplied stretch selections are **A → D** (creative visual, 1 new node), then **A + D → C** (pattern discovery, 3 more nodes). These are architectural component counts, not effort estimates or proof that the route fits the target. The team still needs to decide whether the reported scope is feasible. See [[LLM Exhibits]] for the audit and full E-E/E-F/E-G text.
 
 ## Technical Stack
 
 | Layer | Proposed choice | Purpose |
 | --- | --- | --- |
-| iOS client | Swift, SwiftUI, Xcode | Native iPhone application. |
-| Native iOS APIs | AVFoundation, Foundation `URLSession` | Record audio, retain a local file, and send requests to the back end. |
-| Back end | Python + Starlette + Granian | HTTP API and processing jobs, using one of the course-supported stacks. |
-| Database | SQLite3 on device for drafts; SQLite3 on server for canonical records | Preserve sources, revisions, jobs, and conversation turns. |
-| Speech recognition | OpenAI Audio Transcriptions API | Transcribe saved recordings; the transcript remains editable. |
-| LLM | OpenAI Responses API | Generate summaries/tags and Arc C replies from permitted source material. |
-| Optional later retrieval | sqlite-vector | Add only if semantic history search or pattern matching is implemented. |
+| Native iOS client | Swift, SwiftUI, Xcode | iPhone application and navigation. |
+| Device APIs | AVFoundation, Foundation `URLSession` | Save voice recordings, play them back, and call the backend. |
+| Backend | Python + Starlette + Granian | Serve records and AI-processing endpoints using one course-supported stack. |
+| Database | SQLite3 | Local drafts; server records, source revisions, jobs, generated outputs, and threads. |
+| Arc A speech | OpenAI Audio Transcriptions API | Turn accepted recordings into editable transcripts. |
+| Arc A text generation | OpenAI Responses API | Organize dreams and produce reflection replies from permitted context. |
+| Arc D visual generation, conditional | OpenAI Images API | Create an explicitly labeled creative image. |
+| Arc C semantic matching, conditional | OpenAI Embeddings API + sqlite-vector | Find similar dream accounts if vector retrieval is chosen. |
 
-The exact direct-dependency links are listed in [[Getting Started]]. There is no need for `sqlite-vector` in the initial Arc A + Arc C workflow.
-
-## Speech Recognition and LLM API Choice
-
-**Recommended speech API:** [OpenAI Audio Transcriptions](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create), with [`gpt-4o-mini-transcribe`](https://developers.openai.com/api/docs/models/gpt-4o-mini-transcribe) as an initial model to evaluate. It accepts a saved audio file, fitting Arc A's save-then-process sequence. The team should compare its transcription quality on dream narratives and supported languages before fixing the model.
-
-**Recommended LLM API:** [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/create) for optional summary/tag extraction and Arc C conversation turns. The Python back end holds the API key and submits only the selected dream, current transcript/revision, and allowed thread context. The specific text model remains a team decision.
-
-Other viable providers to evaluate are Apple's native [Speech framework](https://developer.apple.com/documentation/speech) or [Deepgram prerecorded transcription](https://developers.deepgram.com/reference/speech-to-text/listen-pre-recorded) for speech recognition, and [Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create) for text generation. These are **alternatives**, not direct dependencies in the proposed stack. Apple Speech availability can vary by language and may require an Internet connection, so it needs device/language testing before adoption.
+Only the dependencies proposed for the initial Arc A implementation are in the direct list in [[Getting Started]]; the D/C additions are labeled conditional there. Alternatives such as [Apple Speech](https://developer.apple.com/documentation/speech), [Deepgram prerecorded transcription](https://developers.deepgram.com/reference/speech-to-text/listen-pre-recorded), and [Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create) remain possible evaluations, not adopted dependencies.
 
 ## Technical Plan
 
-1. **Save before processing.** SwiftUI writes the original text or AVFoundation recording to local app storage and records its pending state in SQLite3. An interrupted network request cannot discard the source.
-2. **Transfer for requested cloud processing.** Foundation `URLSession` uploads the saved source to Starlette when the user requests transcription or reflection. Granian serves the API. The server stores audio in a restricted file area and keeps record metadata, current revision, and processing status in SQLite3. Authentication and remote-storage policy must be settled before real user data is uploaded.
-3. **Run recoverable jobs.** Persist a job ID, record ID, source revision, status, and attempt count before calling an external API. A separate Python worker can retry jobs without blocking HTTP requests. Accept a result only if the dream still exists and the revision still matches.
-4. **Keep AI output derived.** Save transcripts, summaries, tags, and replies separately from the user-authored dream. A correction creates a new revision and marks older outputs stale. A deletion prevents delayed results from restoring the record.
-5. **Add Arc C after capture works.** Store a thread's selected dream, user goal, messages, and context choice. A reflection failure must not block recording or reading a saved dream. History retrieval and vector search are outside this first stretch goal.
+1. **Preserve the source.** Save the user's text or AVFoundation recording on the device before requesting AI work. Keep drafts and retry metadata in SQLite3. Audio, transcript, user corrections, and generated results have distinct identities.
+2. **Use recoverable processing.** `URLSession` sends an authorized request to Starlette, served by Granian. A persistent SQLite3 job stores a stable request ID, dream ID, source revision, status, and retry count. A separate Python worker can process jobs without blocking capture. Reject late results after an edit, exclusion, or deletion.
+3. **Complete Arc A reflection.** The current Arc A includes more than transcription: version tracking, source links, permission filtering, personal-history retrieval, AI reflection, and persistent conversation context are among its ten nodes. Record which current source revisions were actually supplied to each response. Recheck permission before sending retained context to an external API or resuming a thread.
+4. **Add Arc D only after A is stable.** Use the Images API for a creative interpretation. Save generated images separately from the original dream and label them as imagined; delayed generation must not restore deleted material.
+5. **Add Arc C only after its scope is approved.** Extract themes, propose semantic matches, preserve user-approved groups/corrections, and aggregate evidence from current permitted dream accounts. Keep visual details out of factual pattern evidence. Add embeddings and sqlite-vector only if the selected matching method needs vectors.
 
 ## Detailed Implementation Plan
 
 | Stage | Deliverable | Completion check |
 | --- | --- | --- |
-| 1. Native journal | SwiftUI create/list/edit/delete screens with local SQLite3 drafts. | A saved draft survives app restart without any API call. |
-| 2. Arc A recording | AVFoundation recording, `URLSession` upload, Starlette endpoint, SQLite3 job, and transcription. | An interrupted upload or failed transcription leaves the original recording available and retryable. |
-| 3. Organized output | Optional transcript correction and summary/tags linked to a source revision. | A late job cannot overwrite a user correction or deleted dream. |
-| 4. Arc C stretch | A resumable conversation about one selected dream using the Responses API. | The thread resumes with its goal and context choice; AI failure leaves Arc A usable. |
-| 5. Later scopes | Evaluate history retrieval, patterns, forum, visuals, and sleep integration separately. | The team approves new scope and direct dependencies before they enter [[Getting Started]]. |
+| 1. Native journal | SwiftUI record list/detail/edit flows with local SQLite3 drafts. | A source dream survives app restart without an AI call. |
+| 2. Arc A capture | Voice recording, upload/retry state, transcription, and organized output. | Interrupted processing leaves the original recording and retry state intact. |
+| 3. Arc A reflection | Permissioned retrieval, source-linked responses, and resumable conversation. | A thread resumes with its goal and allowed context; edits and revoked access invalidate stale outputs. |
+| 4. Arc D stretch | Creative image generation using the specialized API. | A failed or late image job cannot alter the original account or block Arc A. |
+| 5. Arc C stretch | Theme extraction, semantic candidates, persistent grouping, and evidence aggregation. | Accepted corrections survive recomputation; patterns cite current permitted dreams. |
 
 ## Data Boundaries
 
 | Data | Rule |
 | --- | --- |
-| Original dream text/audio | User-authored source; never replace it with generated text. |
-| Transcript | Derived from audio; user corrections become the current revision. |
-| Summary/tags | Generated output linked to the exact source revision. |
-| Reflection thread | Persist user goal, messages, and selected context for safe resumption. |
-| Deleted or excluded records | Reject late jobs and keep them out of future AI context. |
+| Original dream text/audio | User-authored source; generated output never overwrites it. |
+| Transcript | Derived from audio; user corrections become a new source revision for later processing. |
+| Summary, tags, replies, and images | Derived outputs linked to the source revision used to create them. |
+| Personal notes and history | Included in AI context only under current permissions. |
+| Pattern evidence | Uses current source accounts and accepted corrections, not generated images. |
+| Deleted or excluded records | Cannot be restored or reused by a delayed job or retained context. |
 
 ## Alternatives Considered
 
-- **Other course-supported back ends:** Go + Echo, Rust + Axum, and TypeScript + Fastify remain valid team choices. Python + Starlette + Granian is proposed because the backend work is largely API orchestration, file processing, and SQLite3 access; it is not yet a team decision.
-- **Base Arc B or F:** The scoping output puts each at six rigorous nodes, above the target capacity of five. Arc A has four and is the smaller base workflow.
-- **Native Apple Speech:** It is a possible speech-recognition route, but availability and language support must be checked on target devices. The current proposal uses server-side transcription so jobs can be retried against a saved file.
-- **Vector retrieval:** SQLite3 without `sqlite-vector` is sufficient for the selected-dream Arc C flow. Add the extension only if later history search requires embeddings.
+- **Other supported backends:** Go + Echo, Rust + Axum, and TypeScript + Fastify remain valid course options. Python + Starlette + Granian is proposed for the API, job, and SQLite3 work; the team has not finalized it.
+- **Alternative bases:** C and B each have 6 rigorous nodes; A has 10. The script ranks them but does not establish a capacity-compliant base under T = 5.
+- **Recognition and LLM providers:** Apple Speech, Deepgram, and Anthropic are possible comparisons. The OpenAI APIs are the current proposal, with provider/model evaluation still required.
+- **Vector retrieval:** Arc C requires semantic matching, but the method is open. Embeddings plus sqlite-vector are conditional choices, not an automatic requirement of SQLite3.
 
 ## Decisions Still Needed
 
-- [ ] Confirm Python + Starlette + Granian as the team's back-end choice.
-- [ ] Choose the iOS deployment target and test recording permissions and audio file format.
-- [ ] Define authentication, server hosting, audio retention, and deletion policy before using real dream data.
-- [ ] Evaluate transcription accuracy, latency, cost, and privacy for the target languages and choose an LLM model.
-- [ ] Assign implementation owners and verify build/run steps from a clean checkout.
+- [ ] Resolve the scope-versus-capacity mismatch: every reported base exceeds T = 5.
+- [ ] Confirm the base and stretch sequence before treating D or C APIs as direct dependencies.
+- [ ] Confirm Python + Starlette + Granian and choose API models after accuracy, cost, latency, and privacy evaluation.
+- [ ] Define authentication, hosting, retention, deletion, and the iOS deployment target before processing real dream data.
+- [ ] Assign owners and verify build/run instructions from a clean checkout.
