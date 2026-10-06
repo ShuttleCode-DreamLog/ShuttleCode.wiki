@@ -1,1 +1,1 @@
-# TODO: the specific ui/ux design would be finalized during the development process.
+**TODO:** the specific ui/ux design would be finalized during the development process.
