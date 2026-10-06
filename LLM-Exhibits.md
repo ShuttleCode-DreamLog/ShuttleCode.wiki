@@ -475,36 +475,36 @@ Reading note: Costs are incremental after Stretch Goal 1. For base A, adding B c
 
 ### E-A — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### G-A — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### E-B — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### G-B — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### E-C — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### G-C — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### E-D — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### G-D — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
 
 ### G-E — Full text
 
-> **原文：** [待收集；当前留空。下面的摘要不能代替原始全文。]
+> **Original text:** [Pending collection; left blank for now. The summary above does not replace the full original text.]
