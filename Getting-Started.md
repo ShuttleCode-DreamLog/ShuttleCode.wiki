@@ -1,6 +1,5 @@
 # Getting Started
 
-> Proposed direct dependencies for DreamLog. The iOS app will be native, as required by EECS 498-002. Python + Starlette + Granian is the proposed choice from the course-supported back-end stacks. The project repository does not yet contain application code, so this list describes the intended stack rather than installed packages.
 
 ## Front-End — Native iOS
 

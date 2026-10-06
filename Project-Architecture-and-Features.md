@@ -1,6 +1,5 @@
 # Project Architecture and Features
 
-> Status: proposed implementation based on the current local `EGMScoping.md`. The native iOS and SQLite3 constraints come from the team; Python + Starlette + Granian and the external APIs are proposed choices. No application code or final base scope is confirmed.
 
 ## Elevator Pitch
 
@@ -16,7 +15,7 @@ The current E-E output sets target capacity **T = 5** rigorous features. It repo
 | B | Explore contrasting AI perspectives in a continuing forum discussion | 20.0 | 6 |
 | A | Capture a dream, organize its account, and continue personal reflection | 16.7 | 10 |
 
-For an **A-based route**, the supplied stretch selections are **A → D** (creative visual, 1 new node), then **A + D → C** (pattern discovery, 3 more nodes). These are architectural component counts, not effort estimates or proof that the route fits the target. The team still needs to decide whether the reported scope is feasible. See [[LLM Exhibits]] for the audit and full E-E/E-F/E-G text.
+For an **A-based route**, the supplied stretch selections are **A → D** (creative visual, 1 new node), then **A + D → C** (pattern discovery, 3 more nodes). These are recorded architectural component counts, not effort estimates. 🔴 **TODO [SCOPE-1/2]:** Confirm that the route fits the team's capacity and that Arc D's one-node cost is supported. See [[LLM Exhibits]] for the audit and full E-E/E-F/E-G text.
 
 ## Technical Stack
 
@@ -71,7 +70,7 @@ Only the dependencies proposed for the initial Arc A implementation are in the d
 
 ## Decisions Still Needed
 
-- [ ] Resolve the scope-versus-capacity mismatch: every reported base exceeds T = 5.
+- [ ] 🔴 **TODO [SCOPE-1]:** Resolve the scope-versus-capacity mismatch: every reported base exceeds T = 5.
 - [ ] Confirm the base and stretch sequence before treating D or C APIs as direct dependencies.
 - [ ] Confirm Python + Starlette + Granian and choose API models after accuracy, cost, latency, and privacy evaluation.
 - [ ] Define authentication, hosting, retention, deletion, and the iOS deployment target before processing real dream data.
