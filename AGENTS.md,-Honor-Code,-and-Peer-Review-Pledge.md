@@ -29,6 +29,10 @@ The AGENTS.md content below follows the course's [AGENTS example](https://reacti
 - Name elements for domain purpose; follow existing style and noun-based Swift naming.
 - Explain algorithmic intent rather than syntax. Preserve existing comments, including when related code is removed.
 
+### AI Rules
+- follow the latest Compose, Go, Kotlin, Python, Rust, Swift, SwiftUI, and TypeScript language features and their respective latest libraries and SDKs, to prevent the LLM from generating outdated, inefficient, or mixed-language code with legacy patterns. Presence of these legacy patterns in your code will lead to automatic point deductions. You MUST include your most up-to-date AGENTS.md or CLAUDE.md when submitting your work.
+- not over-engineered to industry-standard concurrency, scalability, security requirements, nor over-engineered for enterprise-level robustness beyond the level implemented in the tutorials and required by the specs. The focus is on a proof-of-concept deliverable rather than enterprise-grade systems. We will bypass mobile-specific non-functional requirements such as offline state sync, battery consumption, network latency, and complex authorization flows.
+
 ## Honor Code and Peer-Review Pledge
 
 Honor Code and Peer-Review Pledge:
