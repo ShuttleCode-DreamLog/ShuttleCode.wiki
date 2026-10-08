@@ -2,12 +2,6 @@
 
 This page presents the team's recorded exhibits in the [course EGMScoping sequence](https://eecs4982.eecs.umich.edu/mde/EGMScoping.html).
 
-## Source status
-
-| Material | Status |
-| --- | --- |
-| E-A–E-G and G-A–G-E | Current full texts appear below, sourced from `egm_docs/`. |
-
 ## Audit Trail
 
 ### One-Page Exhibit Audit
@@ -310,7 +304,6 @@ G-E recommends stable identities and input revisions, safe retries, job separati
 
 ## Full Exhibits
 
-The course submission explicitly requests full E-E, E-F, and E-G; the other full texts are included here for review and traceability.
 
 ### E-A — Full Text
 
