@@ -19,7 +19,7 @@ This wiki contains the project documentation for our EECS 498.2 Mobile Design Ex
      - Alternatives Considered
      - Detailed Implementation Plan
 
-4. [[View UI/UX]]
+4. [[View UI/UX|View-UI-UX]]
    - UI/UX design documentation. This page will be populated in a later project phase.
 
 5. [[Team Roster]]

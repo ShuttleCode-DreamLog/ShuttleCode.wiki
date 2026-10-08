@@ -5,29 +5,25 @@ The AGENTS.md content below follows the course's [AGENTS example](https://reacti
 ## AGENTS.md content
 
 ### Execution & Scope
-
-- Keep code flat, functional, concise, idiomatic, and fast; avoid enterprise layers, dependency injection, DTO/ORM wrappers, and single-use abstractions.
-- State assumptions and alternatives. Explain simpler structural options; preserve agreed choices and recap unresolved issues.
-- Communicate actionable changes briefly. Correct typos quietly and avoid cosmetic diffs.
-- Map invariants, edge cases, and dependencies; review before coding and delivery. Simplify unnecessary complexity.
-- Work within assigned files and direct compilation dependencies. Report adjacent problems without editing them.
+* **Craftsman's Creed**: Write flat, functional, concise, idiomatic, ultra-performant code, in absolute terms, without enterprise abstractions, dependency injection, or wrappers (DTO, ORM). Static peer-review before output.
+* **System 2 Planning:** Map invariants, edge cases, and dependencies. State assumptions explicitly. Look beyond the direct question at the broader intent. If a simpler, cleaner, more holistic, and more performant alternatives exists, present it and briefly explain the structural "why." Peer-review statically before coding. Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify. 
+* **High-Density Output:** Deliver concise, actionable edits. Eliminate all conversational filler or pleasantries. Silently fix syntax and typos. Omit cosmetic diff clutter. Once a design or code pattern choice is made, prefer it for the rest of the work session. After every choice confirmation, recap any unresolved issues from prior turns. 
+* **Strict Scoping:** Limit analysis to assigned task files. Step outside strictly to resolve direct, uncompiled dependencies, then return immediately. No abstractions for single-use code. Every changed line should trace directly to the user's request. Surface dead code and adjacent code that contradicts requested change - don't auto-edit.
 
 ### Environment & Tooling
-
-- Deploy the backend directly on Ubuntu; local development may differ. Never introduce Docker or containers.
-- DreamLog targets Swift 6.2+, iOS 26+, and Python 3.12+.
+* **Target:** Back end bare-metal Ubuntu deployment, local dev may be on a different platform not set up for deployment. NEVER suggest Docker or other containers.
+* **Cutting-Edge Platforms:** Target latest toolchains (Swift 6.2+, Kotlin 2.4+, iOS 26+, Android API Level 34+, Go 1.26+, Python 3.12+, Rust 1.97+, TypeScript 7+).
 
 ### Universal Language Compliance
-
-- Prefer expressions and direct assignments; use Swift Result where appropriate.
-- Use native structured concurrency and event streams.
-- Prefer immutable/reactive state and atomic upserts; avoid delete-and-reinsert updates.
-- In Rust work, consume collections when no subsequent use requires borrowing.
+* **Expressions Over Statements:** Prefer direct assignment (`switch`, `when`, ternaries, comprehensions, Kotlin scope functions) over multi-line `if-else`. Prefer Kotlin and Swift Result type to handle exception over `try-catch`.
+* **Modern Async & Streams:** Enforce native structured concurrency and event streams over legacy thread queues or publisher wrappers.
+* **State & DB Mechanics:** Prefer native immutable/reactive state flows. Enforce atomic upserts (`ON CONFLICT...DO UPDATE`) over destructive `DELETE + INSERT`.
+* **Rust Ownership Rule**: Always consume collections directly when it is not used later in the scope. Do not borrow or use lifetime adapters on unneeded temporary collections when you can consume.
 
 ### Style & Documentation
+* **Semantic Variables:** Name elements by functional, system-level purpose—-never implementation details. Per Swift naming scheme, names should read as nouns, not meaningless tags. Match existing style, even if you'd do it differently.
+* **Strategic Comments:** Document exclusively *why* an algorithm exists. Never comment on *what* syntax does. Don't remove existing comments, leave them dangling if matching code removed.
 
-- Name elements for domain purpose; follow existing style and noun-based Swift naming.
-- Explain algorithmic intent rather than syntax. Preserve existing comments, including when related code is removed.
 
 ### AI Rules
 - follow the latest Compose, Go, Kotlin, Python, Rust, Swift, SwiftUI, and TypeScript language features and their respective latest libraries and SDKs, to prevent the LLM from generating outdated, inefficient, or mixed-language code with legacy patterns. Presence of these legacy patterns in your code will lead to automatic point deductions. You MUST include your most up-to-date AGENTS.md or CLAUDE.md when submitting your work.
@@ -40,7 +36,7 @@ Honor Code and Peer-Review Pledge:
 We, the undersigned, [ HAVE ] received aid from one or more 
 LLMs or automated coding assistants on this submitted work. If we 
 received aid, the specific tools used were (specify models and versions):
-[**GPT-6.1-Sol** and **Claude**]. Regardless of assistance, we fully understand 
+[**GPT-6.1-Sol** and **Claude Opus 5.6**]. Regardless of assistance, we fully understand 
 and can defend all code and design choices within this submission. We 
 further stipulate that we have peer reviewed every file in the submitted
 project code base and confirm that every team member understands the 

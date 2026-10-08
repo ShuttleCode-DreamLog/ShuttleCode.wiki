@@ -35,7 +35,7 @@ This document is the source of truth for the DreamLog codebase. Sections 1 to 3 
 
 [References and design status](#references-and-design-status)
 
-The rules file for the coding agent, `CLAUDE.md`, is on the wiki page [[AGENTS.md and Honor Code and Peer-Review Pledge]].
+The rules file for the coding agent, `CLAUDE.md`, is on the wiki page [[AGENTS.md, Honor Code, and Peer-Review Pledge|AGENTS.md,-Honor-Code,-and-Peer-Review-Pledge]].
 
 ## 1. The Elevator Pitch
 
