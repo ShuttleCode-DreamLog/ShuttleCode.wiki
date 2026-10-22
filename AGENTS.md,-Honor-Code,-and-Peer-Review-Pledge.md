@@ -12,6 +12,7 @@ The AGENTS.md content below follows the course's [AGENTS example](https://reacti
 
 ### Environment & Tooling
 * **Target:** Back end bare-metal Ubuntu deployment, local dev may be on a different platform not set up for deployment. NEVER suggest Docker or other containers.
+* **Server Targets:** The app's Debug configuration points `DREAMLOG_SERVER_URL` at the backend on the developer's own Mac (`https://127.0.0.1:8443`, started by `scripts/run-local.sh`); only the Release configuration points at the course server `https://34.66.84.214`. Point a Debug build or a test run at the course server only to check a feature that is about to ship, by overriding the setting on the build command, never by committing it. Everyday development and AI-driven test runs must not load the shared server's database and Vertex quota.
 * **Cutting-Edge Platforms:** Target latest toolchains (Swift 6.2+, Kotlin 2.4+, iOS 26+, Android API Level 34+, Go 1.26+, Python 3.12+, Rust 1.97+, TypeScript 7+).
 
 ### Universal Language Compliance
