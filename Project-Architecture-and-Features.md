@@ -1,6 +1,6 @@
 # DreamLog: Project Architecture and Features
 
-Current design baseline: repository `main` at `99f5e65`, 11 November 2026; SQLite schema v8. This page describes the implemented system and the remaining product scope. [[View UI/UX|View-UI-UX]] supplies the screen contracts and usability rationale. [[Architecture Design History|Architecture-Design-History]] preserves the earlier complete plan, including numbered sections referenced by existing code comments; use this page and the actual API for current decisions.
+Current design baseline: repository `main` at `99f5e65`, 11 November 2026; SQLite schema v8. This page describes the implemented system and the remaining product scope. [[View UI/UX|View-UI-UX]] supplies the screen contracts and usability rationale. Use this page and the actual API for current decisions.
 
 ## 1. The Elevator Pitch
 
@@ -10,7 +10,7 @@ Dream details fade quickly, and a growing journal can be difficult to organize o
 
 ### Scope and delivery stages
 
-The StoryMap baseline contains 19 Skeletal and nine MVP cards, recorded in [[Exhibit E-DA|Exhibit-E-DA]]. Feature labels describe the planned delivery stage, not whether a capability happens to have been implemented early. The original Arc A/C/D grouping is retained in the historical plan; it is not the current build sequence. Pattern discovery belongs to the Skeletal StoryMap layer; natural-language search and follow-up discussion are MVP capabilities already present in the implementation.
+The StoryMap baseline contains 19 Skeletal and nine MVP cards, recorded in the original Exhibit E-DA. Feature labels describe the planned delivery stage, not whether a capability happens to have been implemented early. The original Arc A/C/D grouping is not the current build sequence. Pattern discovery belongs to the Skeletal StoryMap layer; natural-language search and follow-up discussion are MVP capabilities already present in the implementation.
 
 | Area | Current behavior | Planned extension |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Rename changes the label and can restore the generated name. Dismiss excludes a 
 
 ### Component 5: Visual reconstruction
 
-The product plan retains scene → generate → review → keep version → choose preview / delete version. This is creative output, separate from factual dream evidence. The current app does not implement the complete voice, image, video or image-version workflows. Their original designs are preserved in the exhibits and historical architecture; sample prototype outcomes are not backend completion evidence.
+The product plan retains scene → generate → review → keep version → choose preview / delete version. This is creative output, separate from factual dream evidence. The current app does not implement the complete voice, image, video or image-version workflows. Sample prototype outcomes are not backend completion evidence.
 
 ### Component 6: Identity, permissions and deletion
 
@@ -91,7 +91,7 @@ Delete my journal confirms the action, cancels in-flight requests, persists dele
 | Shared privacy text and separate item permissions | Keep disclosure consistent while allowing per-record processing decisions. |
 | Separate factual records and future creative media | Prevent generated visual details from silently becoming dream evidence. |
 
-The usability rationale for navigation, section folding, source visibility and editor actions is in [[View UI/UX|View-UI-UX]]. Historical rejected alternatives and detailed planned algorithms remain in [[Architecture Design History|Architecture-Design-History]].
+The usability rationale for navigation, section folding, source visibility and editor actions is in [[View UI/UX|View-UI-UX]].
 
 ## 4. Current implementation reference
 

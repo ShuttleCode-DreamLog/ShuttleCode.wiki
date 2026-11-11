@@ -73,7 +73,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild test \
 | Backend tests | pytest, pytest-asyncio |
 | Deployment | Ubuntu VM on Google Cloud, systemd, OpenSSL and Granian HTTPS |
 
-Exact declared packages are in [pyproject.toml](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/pyproject.toml) and the committed lockfile. Voice, image/video generation and weekly check-in integrations remain planned; their original designs are in [[Architecture Design History|Architecture-Design-History]].
+Exact declared packages are in [pyproject.toml](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/pyproject.toml) and the committed lockfile. Voice, image/video generation and weekly check-in integrations remain planned; their scope is described in [[Project Architecture and Features]].
 
 ## Recovery and deployment
 

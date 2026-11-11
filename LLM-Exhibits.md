@@ -2,10 +2,8 @@
 
 This page presents the team's recorded exhibits in the [course EGMScoping sequence](https://eecs4982.eecs.umich.edu/mde/EGMScoping.html).
 
-## UIUX design exhibits and implementation synthesis
+## UIUX implementation synthesis
 
-- [[Exhibit E-DA|Exhibit-E-DA]]: original interaction rationale, screen families and StoryMap mapping.
-- [[Exhibit E-DB|Exhibit-E-DB]]: original eight integrated static-screen specifications.
 - [Final UIUX presentation](https://docs.google.com/presentation/d/1RLcQTLIG8DcYC0CCPx4fzDN3INxJGl8yOjgIWnNuqoU/edit): current flows, study findings and redesign decisions.
 - [Usability presentation](https://docs.google.com/presentation/d/1Sjds1BjjE0WT7DeOq2dktJTmPLIn8yRie0irBqiEUpk/edit): task results, participant-session links and best-of recording.
 - [[View UI/UX|View-UI-UX]]: implementation-ready synthesis, current native screens and the evidence-to-design trace.

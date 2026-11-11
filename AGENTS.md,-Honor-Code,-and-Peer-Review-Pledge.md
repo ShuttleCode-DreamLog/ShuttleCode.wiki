@@ -1,6 +1,6 @@
 # AGENTS.md and Honor Code and Peer-Review Pledge
 
-Development instructions synchronized from the repository [CLAUDE.md](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/CLAUDE.md) on 11 November 2026. Current design is in [[Project Architecture and Features]] and [[View UI/UX]]; historical numbered implementation references are in [[Architecture Design History|Architecture-Design-History]].
+Development instructions synchronized from the repository [CLAUDE.md](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/CLAUDE.md) on 11 November 2026. Current design is in [[Project Architecture and Features]] and [[View UI/UX|View-UI-UX]].
 
 ## Current coding-agent instructions
 
