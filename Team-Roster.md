@@ -1,22 +1,20 @@
 # Team Roster
 
-> Template: fill in confirmed information only. Do not list a person or contribution before the team verifies it.
+Feature responsibilities follow the specific team assignment table in [Final UIUX, slide 3](https://docs.google.com/presentation/d/1RLcQTLIG8DcYC0CCPx4fzDN3INxJGl8yOjgIWnNuqoU/edit). They describe ownership of work, including planned features; completed behavior is documented in [[Project Architecture and Features]]. [[Code Review]] maps current modules and backup speakers.
 
-## Members
+| Member | UMich uniqname | Feature responsibilities |
+| --- | --- | --- |
+| Liangzhao Chen | leonzc | Dream capture and saving; queued synchronization; planned image-version storage |
+| Danqi Hu | danqihu | AI summaries and tags; patterns; follow-up discussion and saving discussion content |
+| Yushan Wei | yushanwe | Life notes and analysis; AI exclusions; semantic search; planned voice input |
+| Zhe Nie | niezhe | Server and identity; setup and privacy; history context; planned image previews |
+| Zimo Zhu | ethanzhu | Journal CRUD and filtering; planned image generation and deletion |
 
-| Name | GitHub handle | Role or focus | Planned responsibilities | Contributions completed | Evidence (PR, issue, design, or document link) |
-| --- | --- | --- | --- | --- | --- |
-| Danqi Hu | [To collect] | [To collect] | [To collect] | [To collect] | [To collect] |
-| Liangzhao Chen | [To collect] | [To collect] | [To collect] | [To collect] | [To collect] |
-| Yushan Wei | [To collect] | [To collect] | [To collect] | [To collect] | [To collect] |
-| Zimo Zhu | [To collect] | [To collect] | [To collect] | [To collect] | [To collect] |
-| Zhe Nie | [To collect] | [To collect] | [To collect] | [To collect] | [To collect] |
+## Coordination
 
-## Team Coordination
+- Repository: [ShuttleCode](https://github.com/ShuttleCode-DreamLog/ShuttleCode)
+- Team email: shuttlecode@umich.edu
+- Documentation baseline: 11 November 2026
+- UIUX presenters in the final deck: Yushan Wei and Liangzhao Chen
 
-| Item | Current answer |
-| --- | --- |
-| Project repository | [ShuttleCode](https://github.com/ShuttleCode-DreamLog/ShuttleCode) |
-| Team contact or meeting channel | shuttlecode@umich.edu |
-| Date last verified | 2026-10-05 |
-
+Individual implementation evidence is recorded in repository commits and feature cards; task assignment alone is not a completed-contribution claim. Review ownership includes the relevant tests and the execution paths through shared modules.

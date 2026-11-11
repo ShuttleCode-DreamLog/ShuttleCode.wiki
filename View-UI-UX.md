@@ -1,83 +1,239 @@
 # View UI/UX
 
-DreamLog's UI flow map, taken from the current app and backend (code baseline `99f5e65` on `main`, SQLite schema v8). The screenshots come from an app built from the current code and run in the iOS Simulator against an isolated local test database. Dreams, analyses, discussions and patterns are seeded examples, not real user data or live cloud AI output.
+Current implementation baseline: `99f5e65` on `main`, reviewed 11 November 2026; backend SQLite schema v8. DreamLog is a native SwiftUI app. Its current interface supports capture, review, personal reflection, recurring patterns and life context.
 
-The interactive version, where each node opens larger screenshots, its APIs and source files, is [DreamLog_Flow_Map.html](https://github.com/ShuttleCode-DreamLog/ShuttleCode/wiki/files/DreamLog_Flow_Map.html). Download it and open it in a browser.
+## 1. Design evolution and evidence
 
-Arrows represent navigation, requests or processing dependencies. Backend arrows do not imply unconditional sequential execution.
+[[Exhibit E-DA|Exhibit-E-DA]] records the original interaction rationale and 19 Skeletal / nine MVP StoryMap cards. [[Exhibit E-DB|Exhibit-E-DB]] preserves the original eight integrated screen specifications, S01–S08. These are the design baseline; the later clickable HTML prototype was used for the 26-task usability study. The current interface incorporates selected changes from that study and the implementation decisions below.
 
-## 1. Screen navigation
+Sources: [Final UIUX presentation](https://docs.google.com/presentation/d/1RLcQTLIG8DcYC0CCPx4fzDN3INxJGl8yOjgIWnNuqoU/edit) (current flows: slides 4–9; study and findings: 11–15; redesign: 16), [Usability study and recordings](https://docs.google.com/presentation/d/1Sjds1BjjE0WT7DeOq2dktJTmPLIn8yRie0irBqiEUpk/edit), and the [interactive study prototype](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/DreamLog_User_Test.html). The original exhibits remain unchanged so the reasoning and later decisions can be traced.
 
-First launch → Privacy acknowledgment → Home. Switch between four tabs; editors open in separate sheets.
+The study involved five iPhone users with no dedicated dream-app experience, using think-aloud tasks, tap counts, task outcomes, SUS and debriefs. Reported mean SUS was 88.5; mean taps per session were 99 against a design optimum of 69. Participants distinguished the bottom tabs, appreciated capture autosave once noticed, and responded positively to the garden/journal presentation. These are results for the tested prototype, not a post-change evaluation of the native application.
 
-[[images/view-ui-ux/flow-1-screen-navigation.png|alt=DreamLog screen navigation flow map]]
+### Findings and design decisions
 
-| Screen | Contents | Behavior |
+| Evidence | Decision and rationale | Current implementation / next design |
 | --- | --- | --- |
-| Launch & privacy | Device identity · Local drafts | Read or create the device UUID in Keychain and open LocalStore. There is no account sign-in screen. The privacy notice stays until the current notice version is acknowledged; ordinary API requests require acknowledgment. |
-| Home | Latest dream · Garden | The app opens on Home. The latest dream card opens Dream detail. |
-| Bottom navigation | Four tabs + Add dream | Journal, Pattern, Life notes and Settings are the four navigation tabs. |
-| Dream editor | Text · Date · Mood · Tags | Input changes persist as SQLite drafts on the phone. Done and Back attempt a server save; leaving the editor or backgrounding the app also attempts to save. |
-| Journal | Pagination · Search · Filters | Submitting a query searches the journal. Filter narrows results by tags, mood and dates. Semantic search falls back to text matching when unavailable. |
-| Dream detail | Summary · Analysis · Sources | Read the original text, AI summary and analysis; edit text and manage custom tags. |
-| Tag library | Select · Create · Rename · Delete | Open the tag selection sheet from the editor or Dream detail. |
-| Discussion | Streaming replies · Start afresh | Send a question and receive the reply over SSE. Show sources, failures and in-progress states. |
-| Patterns | Garden · Findings list | Load discovered recurring patterns with supporting-dream counts, periods and trends. |
-| Pattern detail | Rename · Dismiss · Split | Rename a pattern or restore its generated name. |
-| Information used | Referenced dreams / Life notes | Inspect the sources actually used by the analysis. Available sources link to their dream or life note. |
-| Life notes | Search · Ongoing · Add note | Search and filter ongoing notes. Add note is a separate button in the list. |
-| Settings / Profile | History · Profile · Privacy | Use life notes and earlier dreams controls historical context globally. |
-| Delete journal | Server deletion → Local cleanup | After confirmation, cancel active requests, persist the pending-deletion state and call `DELETE /v1/me`. |
-| Life note / Note editor | Explicit save · Photos · AI use | Existing notes open in reading mode; Edit enables changes. New notes open in editing mode. Fields include title, text, date, ongoing status and AI permission. |
+| T03: title rename took 4.2 taps against 2 expected; reported success 80%. Users missed the pencil and edited the body. | Keep title and text editing discoverable together. | The dream editor contains both, with title editing in the header. A single labeled Edit action and common bottom Save/Cancel layout remain proposed refinements. |
+| T04: four of five participants scrolled instead of using search. | Keep search beside the list and its filters. | Journal search and the date/mood/tag filter act on the journal; Life notes also supports search by meaning. |
+| T09: Annotate was confused with Notes; 6.4 taps against 2 expected. | Remove Annotate and keep dated Life notes as a distinct destination. | Life notes has its own tab, Add note action and shared read/edit form. |
+| T11: the chat attachment + was difficult to find; 7.2 taps against 4 expected. T12: “fact” was unclear. | Provide explicit message actions and require review before saving copied content. | User messages offer Add to dream and Remember in profile. These open editors; the latter creates a Life note. Manual attachment of a chosen note to a turn is not a current flow. |
+| T23: chosen-note analysis took 12.2 taps against 6 expected; reported success 40%. | Put supporting context beside Analysis instead of under More. | Supporting life notes opens the sources actually used. The backend selects context; the proposed add/undo source chooser is separate future work. |
+| T24–T25 and debrief: item exclusions and long detail pages were difficult to navigate. | Remove More, fold sections, allow section arrangement, and keep AI use visible as a section. | Dream detail supports folding and Arrange sections; AI use stays last. Delete Dream remains near the date at the top. |
+| Debrief: pattern rename and split were difficult. | Place corrections beside supporting evidence. | Pattern detail exposes Rename, per-dream dismissal and Split alongside supporting dreams. |
+| T21: adding a life note took 6 taps against 3 expected; debrief reported inconsistent editing. | Use clear Add/Edit and explicit handling of unsaved work. | Notes use read/edit modes and Save and close / Discard / Keep editing. Presenting all existing-note edits in a new bottom sheet remains a proposed refinement. |
+| T13–T14: image keeping and preview selection caused confusion. | Plan a unified scene → generate → keep → preview flow. | Image generation, kept versions and cover selection remain planned, not current app flows. |
 
-## 2. Backend & AI
+The design keeps original writing separate from AI interpretation, uses tentative language, and asks users to review content copied from discussion. Source visibility supports inspection of the supplied context; it does not establish the psychological truth of an interpretation.
 
-The server saves records before asynchronous AI processing. Discussion and search are driven directly by requests.
+## 2. Navigation and current flows
 
-[[images/view-ui-ux/flow-2-backend-ai.png|alt=DreamLog backend and AI flow map]]
+First launch → acknowledge Privacy → Home. A notice version or text change requires acknowledgment again. A prior acknowledgment enables Delete my journal on the renewed notice. Ordinary API requests remain gated until acknowledgment.
 
-| Node | Contents | Behavior |
-| --- | --- | --- |
-| SwiftUI → APIClient | HTTPS JSON / SSE · Bearer UUID | Requests require privacy acknowledgment. The endpoint comes from `DreamLogServerURL` in Info.plist. |
-| Starlette / Granian | Authentication · Ownership · Validation | `main.py` registers routes; `web.py` resolves device identity and validates requests. |
-| SQLite / schema v8 | Records · Sources · Tasks · Vectors | Transactions store dreams, memories, profiles, the tag library, photos, conversations, outputs and source references. |
-| Persistent task queue | waiting → running → completed | Saving a new dream or text revision schedules processing in the same transaction and wakes the worker after commit. Saving does not wait for AI. |
-| organize | Summary · Title · AI tags | Scheduled only when text is ready and `allow_analysis` is enabled. Deduplicated by dream revision. |
-| Context selection | Current dream + Eligible history | Includes the current dream and its summary. When global `use_history` is off, life notes and earlier dreams are left out. |
-| analyze | Structured analysis · Citations | Scheduled after organization ends, according to `allow_analysis`. Saves the analysis output and its sources. |
-| Vertex AI / Gemini | Text · Streaming · Embeddings | Only the backend holds provider configuration and calls AI services. The app does not call the provider directly. |
-| Index → Match patterns | Vectors → Occurrences → Groups | With `allow_patterns` enabled, indexing runs after organization ends. If analysis is off, indexing can run immediately for search. |
-| refresh_findings | Patterns / Home Garden | Aggregates groups, supporting dreams, periods and trends. `GET /v1/patterns` returns findings. |
-| Discussion SSE | User message → Context → Reply | Discussion uses request-driven streaming generation rather than the organize/analyze background task chain. |
-| Dream / note search | Vector ranking → Text fallback | Dream search combines date, mood and tag filters with dream vectors. |
+Home links to the latest dream, Garden patterns and Type a dream. The four bottom destinations are Journal, Pattern, Life notes and Settings. The center + always opens a new dream editor over the current destination; it does not create a pattern or note. Back returns to the preceding context; Home and tab taps switch destinations.
 
-## 3. Failures & recovery
+[[images/view-ui-ux/flow-1-screen-navigation.png|alt=Current screen navigation]]
 
-Network errors, revision conflicts, AI task failures, invalidated sources and journal deletion have distinct recovery flows.
-
-[[images/view-ui-ux/flow-3-failures-recovery.png|alt=DreamLog failures and recovery flow map]]
-
-| Node | Contents | Behavior |
-| --- | --- | --- |
-| Dream save failure | Persistent local draft retained | Input is saved to LocalStore first. Network failures do not discard drafts. |
-| Reconnect / Reload | Resend eligible drafts in order | Reconnection and foreground refresh trigger reloads. `JournalModel.load` calls `sendQueued` first. |
-| 409 / Missing record | Choose how to preserve text | After reloading a conflict, choose Keep both, Use my text or Use stored text. |
-| AI task failure | Keep records · Show task errors | Ordinary temporary errors retry after 15 and 60 seconds; `rate_limited` and `provider_config` use 60 and 300 seconds. |
-| Source / Permission changes | Outdated · Stale · Cleanup | Text or source changes mark dependent analyses outdated and discussions stale. A new text revision starts new processing. |
-| Reanalyze / Restart | Select currently eligible sources | The user chooses Update Analysis or Start afresh, selecting eligible context again. |
-| Debug network & TLS | The local backend must be running | Debug builds use `https://127.0.0.1:8443`; Release builds use `https://34.66.84.214`. |
-| Journal deletion failure | Persist pending deletion · Retry | In-flight requests are cancelled before deletion to prevent concurrent writes. |
-| Local erase / New identity | Track server deletion separately | Normal flow: server deletion succeeds → local cleanup → new Keychain identity → privacy acknowledgment. |
-
-## Changes from the earlier prototype
-
-The center + always adds a dream. Garden bubbles open Pattern detail. Remember in profile creates a life note. Voice capture, AI image/video generation, image versions or cover selection, and manual pattern creation do not yet have complete app flows.
-
-## Implementation coverage
-
-| Implemented | Current limits |
+| Flow | Entry, actions and return |
 | --- | --- |
-| Text dreams, draft resend, tag library and semantic search | Local persistence primarily covers dream drafts, not a complete offline database mirror. Voice has only partial placeholder fields. |
-| Summaries, analyses, SSE discussion, source tracking and permissions | AI calls require a running backend and provider configuration. End-to-end image and video generation flows are not available. |
-| Patterns, rename, dismiss and split | The backend discovers patterns. The center + does not create them. Dismiss removes a particular supporting dream from a pattern. |
-| Life notes, photos, profile and whole-journal deletion | Notes require explicit saving. Photos are not text sources for the current analysis. Profile and life notes use separate storage. |
+| A · Record and browse | Home / + → Dream editor → Done or Back attempts save → originating screen. Journal → search/filter → saved dream detail; a local draft opens its editor. |
+| B · Reflect and discuss | Dream detail → read Summary/Analysis; Supporting life notes → source sheet → source record; Conversation analysis → streamed discussion → optional handoff to dream or note editor. Update Analysis replaces the analysis and starts discussion afresh after confirmation when appropriate. |
+| C · Patterns | Pattern tab / Home Garden → Pattern detail → supporting dream, rename, dismiss a supporting dream or split selected dreams. Corrections change grouping, not original dream text. |
+| D · Life context | Life notes → existing note in read mode → Edit; Add note or Remember in profile → new editor. Save is explicit; closing unsaved work offers Save and close, Discard or Keep editing. |
+| E · Privacy | Settings → history permission, Profile, Privacy or Delete my journal. Whole-journal deletion confirms server deletion before normal local cleanup and a fresh identity. |
+
+[Download the interactive flow map](https://github.com/ShuttleCode-DreamLog/ShuttleCode/wiki/files/DreamLog_Flow_Map.html) and open it locally to inspect nodes, screenshots, APIs and code paths. The static diagrams and screens below are readable directly in the wiki.
+
+## 3. Screen-by-screen implementation contract
+
+Screenshots show the native app in iOS Simulator on an isolated local database. Records, analyses and discussion examples are seeded sample data; screenshots demonstrate interface states, not live cloud AI execution. Original E-DB screen families are mapped to their current counterparts below: S01 → Home/Journal; S02 → Dream editor; S03 → Dream detail/sources; S04 → Discussion; S05 → planned Visuals; S06 → Patterns/detail/Garden; S07 → Life notes/editor; S08 → Privacy/Settings/Profile.
+
+### Launch & privacy
+
+- Read or create the device UUID in Keychain and open LocalStore. There is no account sign-in screen.
+- Show PrivacyNotice until the current notice version is acknowledged; ordinary API requests require acknowledgment.
+- Startup errors offer retry. A pending deletion opens the dedicated deletion screen.
+
+[[images/view-ui-ux/screens/launch.png|width=300|alt=Launch & privacy current native screen]]
+
+Implementation: [ios/DreamLog/AppModel.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/AppModel.swift), [ios/DreamLog/Identity.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/Identity.swift), [ios/DreamLog/PrivacyNotice.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/PrivacyNotice.swift).
+
+### Home
+
+- The app opens on Home. The latest dream card opens Dream detail.
+- Garden bubbles come from backend pattern findings and open Pattern detail.
+- Type a dream opens a new dream editor.
+
+[[images/view-ui-ux/screens/home.png|width=300|alt=Home current native screen]]
+
+Implementation: [ios/DreamLog/Home.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/Home.swift).
+
+### Bottom navigation
+
+- Journal, Pattern, Life notes and Settings are the four navigation tabs.
+- The center + always opens Add dream as a sheet above the current screen. Its action does not change with the selected tab.
+- The editor sheet has its own navigation. Successful Done closes it, refreshes data and returns to the previous screen.
+
+[[images/view-ui-ux/screens/shell.png|width=300|alt=Bottom navigation current native screen]]
+
+Implementation: [ios/DreamLog/RootView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/RootView.swift), [ios/DreamLog/Shell.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/Shell.swift).
+
+### Dream editor
+
+- Input changes persist as SQLite drafts on the phone. Done and Back attempt a server save; leaving the editor or backgrounding the app also attempts to save.
+- Edit the title or Revert changes. Unconfirmed requests, conflicts, limits and save failures preserve the draft.
+- Create dreams, edit existing dreams or append text from a discussion. Voice capture is not implemented.
+
+[[images/view-ui-ux/screens/capture.png|width=300|alt=Dream editor current native screen]]
+
+[[images/view-ui-ux/screens/capture-edit.png|width=300|alt=Dream editor current native screen]]
+
+Implementation: [ios/DreamLog/DreamEditor.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/DreamEditor.swift), [ios/DreamLog/DreamModel.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/DreamModel.swift), [ios/DreamLog/LocalStore.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/LocalStore.swift).
+
+### Journal
+
+- Submitting a query searches the journal. Filter narrows results by tags, mood and dates. Semantic search falls back to text matching when unavailable.
+- Merge server entries with local drafts. Saved entries open Dream detail; drafts needing edits open the editor.
+- Reloading first attempts to resend drafts that have no conflict and are not currently being edited.
+
+[[images/view-ui-ux/screens/journal.png|width=300|alt=Journal current native screen]]
+
+[[images/view-ui-ux/screens/journal-filters.png|width=300|alt=Journal current native screen]]
+
+Implementation: [ios/DreamLog/JournalView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/JournalView.swift), [ios/DreamLog/JournalModel.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/JournalModel.swift), [backend/dreams.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/dreams.py).
+
+### Dream detail
+
+- Read the original text, AI summary and analysis; correct the summary, edit text and manage custom tags.
+- Collapse or reorder sections. Supporting life notes opens Information used.
+- Control AI permissions for each dream. Update Analysis replaces the analysis and starts its discussion afresh. Deletion requires confirmation.
+
+[[images/view-ui-ux/screens/detail.png|width=300|alt=Dream detail current native screen]]
+
+Implementation: [ios/DreamLog/DreamDetail.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/DreamDetail.swift), [backend/dreams.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/dreams.py), [backend/analysis.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/analysis.py).
+
+### Tag library
+
+- Open the tag selection sheet from the editor or Dream detail.
+- Creating, renaming and deleting affect the shared tag library. Deleting a tag removes it from every dream that uses it.
+- Editor selections save with the dream; detail selections use the separate tags endpoint. Custom tags are distinct from AI-generated tags.
+
+[[images/view-ui-ux/screens/tags.png|width=300|alt=Tag library current native screen]]
+
+Implementation: [ios/DreamLog/TagLibrary.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/TagLibrary.swift), [backend/tag_library.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/tag_library.py).
+
+### Discussion
+
+- Send a question and receive the reply over SSE. Show sources, failures and in-progress states.
+- Start afresh keeps earlier messages visible but excludes them from future AI requests.
+- Each user message offers Add to dream and Remember in profile. These open the dream editor and a new life note respectively; the user must finish saving.
+
+[[images/view-ui-ux/screens/conv.png|width=300|alt=Discussion current native screen]]
+
+[[images/view-ui-ux/screens/editor-from-discussion.png|width=300|alt=Discussion current native screen]]
+
+Implementation: [ios/DreamLog/Discussion.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/Discussion.swift), [backend/discussion.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/discussion.py), [backend/streams.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/streams.py).
+
+### Patterns
+
+- Load discovered recurring patterns with supporting-dream counts, periods and trends.
+- A finding or bubble opens Pattern detail. Examples can open Dream detail.
+- Handle loading failures, insufficient history, unavailable vectors and task retries. There is no + action to create a pattern manually.
+
+[[images/view-ui-ux/screens/patterns.png|width=300|alt=Patterns current native screen]]
+
+[[images/view-ui-ux/screens/patterns-garden.png|width=300|alt=Patterns current native screen]]
+
+Implementation: [ios/DreamLog/PatternsView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/PatternsView.swift), [backend/patterns.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/patterns.py).
+
+### Pattern detail
+
+- Rename a pattern or restore its generated name.
+- Dismiss removes a particular supporting dream from the pattern and can include a note; it is not a general delete-pattern action.
+- Split moves selected dreams into a group and preserves separation constraints. Supporting dreams link to their details.
+
+[[images/view-ui-ux/screens/pattern.png|width=300|alt=Pattern detail current native screen]]
+
+[[images/view-ui-ux/screens/pattern-controls.png|width=300|alt=Pattern detail current native screen]]
+
+Implementation: [ios/DreamLog/PatternsView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/PatternsView.swift), [backend/patterns.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/patterns.py).
+
+### Information used
+
+- Inspect the sources actually used by the analysis. Available sources link to their dream or life note.
+- The backend selects context using permissions, dates and relevance; the old prototype workflow for manually selecting sources is not implemented.
+- Source changes mark analyses outdated and discussions stale. Exclusion or deletion cleans up dependent content.
+
+[[images/view-ui-ux/screens/sources.png|width=300|alt=Information used current native screen]]
+
+Implementation: [ios/DreamLog/DreamDetail.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/DreamDetail.swift), [backend/analysis.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/analysis.py), [backend/records.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/records.py).
+
+### Life notes
+
+- Search and filter ongoing notes. Add note is a separate button in the list.
+- Selecting an existing note opens NoteEditorView in reading mode.
+- Semantic search falls back to title and body matching when unavailable.
+
+[[images/view-ui-ux/screens/notes.png|width=300|alt=Life notes current native screen]]
+
+Implementation: [ios/DreamLog/NotesView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/NotesView.swift), [backend/memories.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/memories.py).
+
+### Settings / Profile
+
+- Use life notes and earlier dreams controls historical context globally.
+- Edit, add or remove profile fields and choose Save profile. Profile fields are not automatically included in AI context.
+- Privacy shows the same notice as first launch. Delete my journal clears the entire journal.
+
+[[images/view-ui-ux/screens/settings.png|width=300|alt=Settings / Profile current native screen]]
+
+[[images/view-ui-ux/screens/profile.png|width=300|alt=Settings / Profile current native screen]]
+
+Implementation: [ios/DreamLog/Settings.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/Settings.swift), [ios/DreamLog/ProfileSettings.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/ProfileSettings.swift), [backend/profiles.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/profiles.py).
+
+### Delete journal
+
+- After confirmation, cancel active requests, persist the pending-deletion state and call DELETE /v1/me.
+- On success, clear local drafts, caches, preferences, notifications and Keychain identity, then start a new journal.
+- Failures offer retry. Erase this phone only requires another confirmation and does not confirm server deletion. Cancel appears only when cancellation is allowed.
+
+[[images/view-ui-ux/screens/delete.png|width=300|alt=Delete journal current native screen]]
+
+Implementation: [ios/DreamLog/AppModel.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/AppModel.swift), [ios/DreamLog/Settings.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/Settings.swift), [backend/records.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/records.py).
+
+### Life note / Note editor
+
+- Existing notes open in reading mode; Edit enables changes. New notes open in editing mode. Fields include title, text, date, ongoing status and AI permission.
+- Save note explicitly saves changes. Closing an unsaved note offers Save and close, Discard or Keep editing.
+- Upload, view and remove photos; photo-only notes are supported. Unsubmitted text and photos remain in editor memory and do not use the dream-draft resend queue.
+
+[[images/view-ui-ux/screens/note.png|width=300|alt=Life note / Note editor current native screen]]
+
+[[images/view-ui-ux/screens/editor.png|width=300|alt=Life note / Note editor current native screen]]
+
+Implementation: [ios/DreamLog/NotesView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/NotesView.swift), [ios/DreamLog/NoteModels.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/ios/DreamLog/NoteModels.swift), [backend/memories.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/memories.py), [backend/photos.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/main/backend/photos.py).
+
+## 4. Saving, processing and recovery
+
+Dream input persists to local SQLite drafts. Saving uses a stable entry ID and revision checks; failed or uncertain requests retain input. Eligible queued drafts resend during reload/reconnection; conflicting drafts require a user decision. Revert restores the editor session’s starting content. Notes use explicit saves and keep unsubmitted input/photos in the open editor, not the dream resend queue.
+
+[[images/view-ui-ux/flow-2-backend-ai.png|alt=Backend and AI dependencies]]
+
+The server stores records before AI work. Revision-keyed tasks organize text, analyze eligible context and maintain patterns. Discussion uses request-driven SSE. The app loads on open, foreground and refresh rather than a polling timer. AI failure leaves the source record readable; errors offer the appropriate retry. Excluded/deleted sources cannot be reused as current context, and source revisions can mark derived results outdated or conversations stale.
+
+[[images/view-ui-ux/flow-3-failures-recovery.png|alt=Failure and recovery paths]]
+
+| State | Visible behavior and recovery |
+| --- | --- |
+| Empty journal / insufficient patterns | Offer capture; patterns require supporting eligible dreams rather than invented findings. |
+| No search matches | Keep query/filter controls available for adjustment. |
+| Save failure / conflict | Preserve the dream draft; show failure or conflict choices. Notes retain editor input and show a save error. |
+| AI waiting / failed / outdated | Distinguish processing from saved text; show task state and retry or Update Analysis as applicable. |
+| Permission change | Saved writing remains readable; eligible sources and derived outputs follow current permissions. |
+| Keychain / startup failure | Offer retry; never substitute a temporary user identity. |
+| Journal deletion failure | Keep pending deletion recoverable. Retry server deletion; Erase this phone only requires separate confirmation and does not claim server deletion. |
+
+## 5. Scope and presentation rules
+
+Current: text capture and drafts, journal/search/filters, AI organization and analysis, discussion, custom tags, patterns and corrections, life notes/photos/search, Profile, privacy and deletion. Planned: voice/transcript capture, visible multi-role discussion controls, manual context selection, image generation/versions/previews, video and weekly check-ins. A prototype control or sample task result does not establish a native implementation.
+
+Use the current shared SwiftUI theme and shell, readable labels, scrollable content, destructive confirmations and status text alongside color. Keep primary content first and contextual actions beside it. Reuse editors for creation and editing, retain navigation context, and preserve input on failure. [[Project Architecture and Features]] defines backend contracts; [[Code Review]] maps implementation responsibilities.
