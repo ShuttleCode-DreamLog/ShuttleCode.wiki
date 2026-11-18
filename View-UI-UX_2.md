@@ -1,26 +1,69 @@
 # View UI/UX — DreamLog
 
-DreamLog helps people capture dreams before they fade, revisit their writing, and explore connections with earlier dreams and everyday life. This document brings the original interaction design, usability findings, and final redesign together into an implementation specification.
+DreamLog is a native iOS app for recording dreams, revisiting their meaning, and exploring connections with everyday life. Start with the current interface below; the later sections explain the usability findings, design evolution, and planned refinements.
 
-## 1. Design basis
+- [Current UI/UX and Navigation](#1-current-uiux-and-navigation)
+- [Summary of Findings](#2-summary-of-findings)
+- [Changes to UIUX Design](#3-changes-to-uiux-design)
+- [Design Evolution from E-DB](#4-design-evolution-from-e-db)
+- [Planned Design Changes](#5-planned-design-changes)
 
-The design draws on three sources:
+## 1. Current UI/UX and Navigation
 
-| Source | Contribution |
+This section describes the documented native implementation at commit `99f5e65`, reviewed November 11. The screenshots show that app. Original prototype screens appear separately in section 4; planned interactions appear in section 5.
+
+### 1.1 Entry points and navigation
+
+First launch opens the Privacy notice. Acknowledge opens Home, whose latest-dream card opens Dream detail, Garden opens a pattern, and Type a dream opens the editor. Journal, Pattern, Life notes, and Settings are the four bottom destinations. The center + always creates a dream; Add note is a separate action in Life notes.
+
+| Privacy notice | Home |
 | --- | --- |
-| [Exhibit E-DA — interaction specification](files/Exhibit_E-DA.txt) | Screen responsibilities, design rationale, record editing, source inspection, permissions, and recovery rules. Section references below refer to this exhibit. |
-| [Exhibit E-DB — original eight-page screen exhibit](files/04_Exhibit_E-DB.pdf), with [screen descriptions](files/Exhibit_E-DB.txt) | Pages 1–8 correspond to S01 Journal, S02 Dream Editor, S03 Dream Detail, S04 Conversation, S05 Visuals, S06 Patterns, S07 Life Notes, and S08 Preferences. These identifiers remain the design's screen-family references. |
-| [DreamLog Final UIUX](https://docs.google.com/presentation/d/1RLcQTLIG8DcYC0CCPx4fzDN3INxJGl8yOjgIWnNuqoU/edit) | Final UIUX workflows, Summary of Findings, and Changes to UIUX Design. |
+| ![Current native Privacy notice](images/view-ui-ux/screens/launch.png) | ![Current native Home](images/view-ui-ux/screens/home.png) |
 
-E-DA/E-DB describe the original eight-screen static prototype. The results below concern the later clickable HTML prototype and its T01–T26 study. Final UIUX documents the native workflows; Changes to UIUX Design specifies the redesign decisions. Sections 3–5 specify the target interactions; section 6 identifies the remaining differences from the documented native implementation.
+```mermaid
+flowchart TD
+  P["Privacy notice"] -->|Acknowledge| H["Home"]
+  H -->|Latest dream| D["Dream detail"]
+  H -->|Type a dream| E["Dream editor"]
+  H -->|Garden| T["Pattern detail"]
+  J["Journal"] -->|Open saved dream| D
+  J -->|Add dream| E
+  D -->|Edit text| E
+  D -->|Conversation| C["Discussion"]
+  C -->|Add to dream| E
+  C -->|Remember in profile| N["Note editor"]
+  L["Life notes"] -->|Read or edit| N
+  T -->|Supporting dream| D
+  D -->|Information used| I["Used sources"]
+  I -->|Open source note| N
+```
 
-The design retains five principles from E-DA:
+The four tabs switch destinations directly. Back restores the preceding context; editors return to their caller after saving. Settings provides Profile, Privacy, global history permission, and whole-journal deletion. Successful journal deletion returns to the first-launch notice.
 
-1. **Capture first.** Saving writing does not wait for analysis or transcription (§4).
-2. **Keep controls beside their content.** Search stays with its list; sources stay with analysis; pattern corrections stay with supporting dreams (§§2, 4, 6).
-3. **Reuse familiar editors.** Creating and editing a record share fields, and saving returns to the originating context (§§2–3).
-4. **Preserve authorship and evidence.** Original writing, interpretation, and supporting excerpts remain distinct; copying discussion text opens an editor for review (§§3–5).
-5. **Make permission and destructive actions explicit.** Item exclusions override category access; disabling AI does not delete writing; deletion requires confirmation (§§3, 7).
+### 1.2 Current screens and user journeys
+
+| Flow | Entry screen | Next screen | Transition and return |
+| --- | --- | --- | --- |
+| A · Capture and browse | ![Journal — native screen](images/view-ui-ux/screens/journal.png) | ![Dream Editor — native screen](images/view-ui-ux/screens/capture-edit.png) | + opens a new dream; a saved dream opens Dream detail, then Edit text opens the editor. Done returns to the caller; failed saves retain a draft. |
+| B · Reflect and discuss | ![Dream Detail — native screen](images/view-ui-ux/screens/detail.png) | ![Discussion — native screen](images/view-ui-ux/screens/conv.png) | Conversation opens discussion for this dream. Back returns to detail. Message actions open the shared editors. |
+| B · Inspect context | ![Information used — native screen](images/view-ui-ux/screens/sources.png) | ![Note — native screen](images/view-ui-ux/screens/note.png) | A used-source link opens its record and returns to the source context. The current sheet shows sources already used; selecting inputs for a future analysis is planned (§5.3). |
+| C · Correct patterns | ![Pattern list — native screen](images/view-ui-ux/screens/patterns.png) | ![Pattern detail — native screen](images/view-ui-ux/screens/pattern-controls.png) | Select a pattern, inspect evidence, rename/dismiss/split, then return to the list. A supporting dream opens Dream detail. |
+| D · Keep life context | ![Life notes — native screen](images/view-ui-ux/screens/notes.png) | ![Note editor — native screen](images/view-ui-ux/screens/editor.png) | Add note or Edit opens the shared fields. Save returns to the caller; closing unsaved edits resolves save/discard/continue. |
+| E · Privacy and deletion | ![Settings — native screen](images/view-ui-ux/screens/settings.png) | ![Delete journal — native screen](images/view-ui-ux/screens/delete.png) | Settings exposes context permission and deletion. Cancel preserves the journal; successful deletion returns to first launch. |
+
+[Download the current native screen map](files/DreamLog_Flow_Map.html) and open it locally to inspect connected screens and their behavior.
+
+### 1.3 Current interaction behavior
+
+| Area | What the native app does |
+| --- | --- |
+| Dream editing | Uses a shared editor for new and existing dreams. Title editing is in the header. Done and Back attempt saving; failed saves preserve a draft. |
+| Dream detail | Separates writing from summary and analysis; sections can fold and be arranged. AI use stays last; Delete Dream is near the date. |
+| Analysis context | Information used shows actual sources selected by the backend. Source links open their records. Update Analysis regenerates the analysis and resets discussion context with confirmation when appropriate. |
+| Discussion | Streams replies. Start afresh keeps earlier messages visible while beginning a new context. User-message actions open a dream or Life note editor for review and saving. |
+| Patterns | Exposes supporting dreams, Rename, per-dream Dismiss, and Split. These operations change grouping rather than dream text. |
+| Life notes | Offers search, filters, Add note, read/edit modes, photos, and item permission. Closing unsaved changes offers Save and close, Discard, or Keep editing. |
+| Privacy | Combines global history access in Settings with item-level controls. A changed notice requires renewed acknowledgment; journal deletion confirms scope and offers retry on failure. |
 
 ## 2. Summary of Findings
 
@@ -84,68 +127,61 @@ T04's low tap count accompanies search bypass, so it is not evidence that the se
 
 ## 3. Changes to UIUX Design
 
-This section covers the ten changes documented in Changes to UIUX Design. The “final interaction” column defines the design target; implementation status appears in section 6. Video references refer to the [best-of usability recording](https://youtu.be/X8HdKwAPjeQ).
+This section covers the ten changes documented in Changes to UIUX Design. The target interaction column records each design decision; the status column distinguishes implemented behavior from remaining work in section 5. Video references refer to the [best-of usability recording](https://youtu.be/X8HdKwAPjeQ).
 
-| Change | Tested problem / previous interaction | Final interaction | Design justification and evidence |
-| --- | --- | --- | --- |
-| C1 · Unified editing | Small title pencil and separate body editing; inconsistent note editing. | One labeled Edit action opens title and body in the same sheet. Cancel and Save appear together at the bottom for dreams and notes. | E-DA §§2–3: reuse create/edit forms and explicit commit/cancel. F1; T03 4.2/2 taps, 80%. Video 0:00–0:36. |
-| C2 · Remove Annotate | Users searched Notes for personal interpretation. | Remove Annotate. Keep Life notes as its own tab with Add note on the list. | E-DA §§2, 6: Life Notes is the reusable destination for dated personal context. F3; T09 6.4/2 taps. Video 1:05–2:03. |
-| C3 · Explicit chat message actions | Composer + was difficult to find; “fact” did not communicate what would be saved. | User messages offer Remember in profile and Add to dream; remove the composer +. Each action opens the corresponding editor before saving. | E-DA §§3, 5: preserve authorship and review copied text in an existing form. F4–F5; T11 7.2/4 taps, one participant 22. Video 2:04–3:01. |
-| C4 · Fold and arrange detail sections | Long content hid analysis and permission actions. | Each section folds under its heading. Arrange sections changes the content order; AI use stays last among the content sections. | E-DA §§2, 4: prioritize original writing and analysis on one readable page. F9; T11/T24. Video 2:04–3:01 and 3:50–4:46. |
-| C5 · Unified image workspace | Separate top-level Generate/Edit actions fragmented generation and keeping. | One flow: edit scene/style → Generate → review → Keep → select a version → set preview or delete. | E-DA §5 already places the image lifecycle in one workspace; the redesign restores that continuity. F6; T13 3.4/2 taps, 70%. Video 3:02–3:17. |
-| C6 · Context beside Analysis | Chosen-note analysis was hidden under More and confused with Conversation. | Supporting life notes (n) › sits beside Analysis and opens a sheet to add or undo note selections for the next analysis. | E-DA §§4, 7: expose context and distinguish candidate inputs from sources used. F7; T23 12.2/6 taps, 40%. Video 3:20–3:49. |
-| C7 · Visible AI-use controls | More hid exclusions; global and item permissions were confused. | Remove More. Keep AI use visible as the final content section, followed by Delete Dream in the target layout. | E-DA §§3, 7: item control is explicit, exclusion overrides category access, and deletion is separate. F8; T24/T25 40%/62%. Video 3:50–4:46. |
-| C8 · Search Life notes | Scrolling long note lists made relevant context difficult to find. | Add search like Journal, with meaning-ranked results. Preserve query and list context when opening a result. | E-DA §2: controls belong with the results they affect; §6: Life Notes is a browsable context collection. Qualitative user feedback documented in Changes to UIUX Design. |
-| C9 · Corrections beside pattern evidence | Split and dismiss were difficult to locate. | Put Split and Dismiss on the pattern page alongside supporting dreams; keep Rename there as well. | E-DA §6: inspect and correct grouping without a chain of small screens. F10; T17 4/2 taps and debrief feedback. |
-| C10 · Consistent note Edit sheet | Editing an existing note in place felt unlike editing a dream. | Open note Edit as a sheet from below, using the same placement of Save/Cancel as dream editing. | E-DA §§2–3: shared editing conventions reduce relearning. F10 and qualitative feedback documented in Changes to UIUX Design. |
+| Change | Tested problem / previous interaction | Target interaction | Design justification and evidence | Status in documented native app |
+| --- | --- | --- | --- | --- |
+| C1 · Unified editing | Small title pencil and separate body editing; inconsistent note editing. | One labeled Edit action opens title and body in the same sheet. Cancel and Save appear together at the bottom for dreams and notes. | E-DA §§2–3: reuse create/edit forms and explicit commit/cancel. F1; T03 4.2/2 taps, 80%. Video 0:00–0:36. | Planned refinement: title editing exists; the unified labeled action and bottom Save/Cancel remain to be completed. |
+| C2 · Remove Annotate | Users searched Notes for personal interpretation. | Remove Annotate. Keep Life notes as its own tab with Add note on the list. | E-DA §§2, 6: Life Notes is the reusable destination for dated personal context. F3; T09 6.4/2 taps. Video 1:05–2:03. | Implemented: separate Life notes tab and Add note. |
+| C3 · Explicit chat message actions | Composer + was difficult to find; “fact” did not communicate what would be saved. | User messages offer Remember in profile and Add to dream; remove the composer +. Each action opens the corresponding editor before saving. | E-DA §§3, 5: preserve authorship and review copied text in an existing form. F4–F5; T11 7.2/4 taps, one participant 22. Video 2:04–3:01. | Implemented: explicit message-to-editor handoffs; this changes the old attachment workflow. |
+| C4 · Fold and arrange detail sections | Long content hid analysis and permission actions. | Each section folds under its heading. Arrange sections changes the content order; AI use stays last among the content sections. | E-DA §§2, 4: prioritize original writing and analysis on one readable page. F9; T11/T24. Video 2:04–3:01 and 3:50–4:46. | Implemented: folding and section arrangement. |
+| C5 · Unified image workspace | Separate top-level Generate/Edit actions fragmented generation and keeping. | One flow: edit scene/style → Generate → review → Keep → select a version → set preview or delete. | E-DA §5 already places the image lifecycle in one workspace; the redesign restores that continuity. F6; T13 3.4/2 taps, 70%. Video 3:02–3:17. | Planned: image generation, kept versions, and preview selection. |
+| C6 · Context beside Analysis | Chosen-note analysis was hidden under More and confused with Conversation. | Supporting life notes (n) › sits beside Analysis and opens a sheet to add or undo note selections for the next analysis. | E-DA §§4, 7: expose context and distinguish candidate inputs from sources used. F7; T23 12.2/6 taps, 40%. Video 3:20–3:49. | Partial: source inspection exists; add/undo selection is planned. |
+| C7 · Visible AI-use controls | More hid exclusions; global and item permissions were confused. | Remove More. Keep AI use visible as the final content section, followed by Delete Dream in the target layout. | E-DA §§3, 7: item control is explicit, exclusion overrides category access, and deletion is separate. F8; T24/T25 40%/62%. Video 3:50–4:46. | Partial: visible AI use exists; Delete Dream remains near the date rather than after AI use. |
+| C8 · Search Life notes | Scrolling long note lists made relevant context difficult to find. | Add search like Journal, with meaning-ranked results. Preserve query and list context when opening a result. | E-DA §2: controls belong with the results they affect; §6: Life Notes is a browsable context collection. Qualitative user feedback documented in Changes to UIUX Design. | Implemented: Life notes search, including semantic search. |
+| C9 · Corrections beside pattern evidence | Split and dismiss were difficult to locate. | Put Split and Dismiss on the pattern page alongside supporting dreams; keep Rename there as well. | E-DA §6: inspect and correct grouping without a chain of small screens. F10; T17 4/2 taps and debrief feedback. | Implemented: corrections beside evidence, with per-dream dismissal. |
+| C10 · Consistent note Edit sheet | Editing an existing note in place felt unlike editing a dream. | Open note Edit as a sheet from below, using the same placement of Save/Cancel as dream editing. | E-DA §§2–3: shared editing conventions reduce relearning. F10 and qualitative feedback documented in Changes to UIUX Design. | Planned refinement: read/edit modes exist; the uniform bottom sheet remains to be completed. |
 
 C3 changes the workflow: it saves message content into a dream or life note rather than attaching an existing life note to a chat turn. It therefore addresses the discoverability of retaining content, while manual chat attachment remains a separate capability. C6 likewise distinguishes inspecting sources already used from selecting notes for a new analysis; the two states must have different labels.
 
-## 4. Updated UIUX Flow Map
+## 4. Design Evolution from E-DB
 
-### 4.1 Destinations and screen families
+### 4.1 Design basis and rationale
 
-The final navigation adds Home and a Settings tab to the original E-DB organization. Journal, Pattern, Life notes, and Settings are the four bottom destinations. The center + always opens a new dream editor, including when pressed from Pattern or Life notes. Add note remains a labeled action inside Life notes.
+The original design and subsequent revisions draw on three sources:
 
-| E-DB family | Final destination / workspace | Main entry and return |
+| Source | Contribution |
+| --- | --- |
+| [Exhibit E-DA — interaction specification](files/Exhibit_E-DA.txt) | Screen responsibilities, design rationale, record editing, source inspection, permissions, and recovery rules. Section references below refer to this exhibit. |
+| [Exhibit E-DB — original eight-page screen exhibit](files/04_Exhibit_E-DB.pdf), with [screen descriptions](files/Exhibit_E-DB.txt) | Pages 1–8 correspond to S01 Journal, S02 Dream Editor, S03 Dream Detail, S04 Conversation, S05 Visuals, S06 Patterns, S07 Life Notes, and S08 Preferences. These identifiers remain the design's screen-family references. |
+| [DreamLog Final UIUX](https://docs.google.com/presentation/d/1RLcQTLIG8DcYC0CCPx4fzDN3INxJGl8yOjgIWnNuqoU/edit) | Final UIUX workflows, Summary of Findings, and Changes to UIUX Design. |
+
+E-DA/E-DB describe the original eight-screen static prototype. The results below concern the later clickable HTML prototype and its T01–T26 study. Final UIUX documents the native workflows; Changes to UIUX Design specifies the redesign decisions. Section 1 shows the documented native implementation; section 5 specifies the remaining design work.
+
+The design retains five principles from E-DA:
+
+1. **Capture first.** Saving writing does not wait for analysis or transcription (§4).
+2. **Keep controls beside their content.** Search stays with its list; sources stay with analysis; pattern corrections stay with supporting dreams (§§2, 4, 6).
+3. **Reuse familiar editors.** Creating and editing a record share fields, and saving returns to the originating context (§§2–3).
+4. **Preserve authorship and evidence.** Original writing, interpretation, and supporting excerpts remain distinct; copying discussion text opens an editor for review (§§3–5).
+5. **Make permission and destructive actions explicit.** Item exclusions override category access; disabling AI does not delete writing; deletion requires confirmation (§§3, 7).
+
+### 4.2 Original screen families and their successors
+
+| E-DB family |Current counterpart / design target | Main entry and return |
 | --- | --- | --- |
 | S01 Journal | Home and Journal | Home latest dream opens S03; Journal search/filter results open S03; Back preserves the originating list. |
 | S02 Dream Editor | Add/Edit dream sheet | Home Type a dream, center +, S03 Edit, or S04 Add to dream; save/cancel returns to the caller. |
-| S03 Dream Detail | Dream, Analysis, context sheet | From Journal, Home, or pattern evidence; Back returns to that source. |
+| S03 Dream Detail | Dream detail, Analysis, used sources; input selection planned | From Journal, Home, or pattern evidence; Back returns to that source. |
 | S04 Conversation | Discussion | From S03; Back returns to that dream. Editor handoffs return to discussion. |
-| S05 Visuals | Scene, result, kept versions | From S03; Back returns to the same dream. |
+| S05 Visuals | Planned image workspace | Target: enter from Dream detail and return to the same dream. |
 | S06 Patterns | Pattern list, Garden, pattern detail | Pattern tab or Home Garden; a supporting dream opens S03 and returns to the same pattern. |
 | S07 Life Notes | List, read view, Add/Edit sheet | Life notes tab, analysis source link, or S04 Remember in profile; return follows the entry context. |
 | S08 Preferences | First-launch Privacy, Settings, Profile | Privacy acknowledgment opens Home; Settings returns through normal navigation; whole-journal deletion returns to first launch. |
 
-### 4.2 Navigation map
+### 4.3 Updated UIUX flow map using E-DB screens
 
-```mermaid
-flowchart TD
-  P["Privacy notice"] -->|Acknowledge| H["Home"]
-  H -->|Type a dream or +| E["S02 Dream Editor"]
-  H -->|Latest dream| D["S03 Dream Detail"]
-  J["S01 Journal"] -->|Open dream| D
-  J -->|Add dream| E
-  D -->|Edit| E
-  E -->|Save or cancel| R["Return to caller"]
-  D -->|Conversation| C["S04 Discussion"]
-  D -->|Visuals| V["S05 Image workspace"]
-  C -->|Add to dream| E
-  C -->|Remember in profile| N["S07 Note editor"]
-  L["S07 Life notes"] -->|Add or edit| N
-  N -->|Save or cancel| R
-  H -->|Garden| T["S06 Patterns"]
-  T -->|Supporting dream| D
-  D -->|Supporting note| L
-  S["S08 Settings"] -->|Delete journal confirmed| P
-```
-
-The four tabs switch destinations directly; they are not steps in a required sequence. Back restores the previous context. Section 5 specifies action outcomes and recovery paths.
-
-### 4.3 Updated flows using the original E-DB screens
-
-These maps use the eight individual screen pages from [the original E-DB PDF](files/04_Exhibit_E-DB.pdf). Screen artwork is preserved; the arrows and C1–C10 annotations specify the updated routes and redesign decisions. The original on-screen labels remain visible as the design baseline. Section 5 defines the revised controls and behavior.
+These maps use the eight individual screen pages from [the original E-DB PDF](files/04_Exhibit_E-DB.pdf). Screen artwork is preserved; the arrows and C1–C10 annotations specify the updated routes and redesign decisions. The original on-screen labels remain visible as the design baseline. Section 5 defines the pending refinements. These are design-evolution maps, not screenshots of the current app.
 
 [Download the zoomable E-DB flow map](files/EDB_Flow_Map_2.html) and open it locally. The four maps below are also readable directly in this document. Green arrows identify forward actions; orange arrows identify return or destination-switch actions.
 
@@ -186,20 +222,44 @@ S08 supplies the original preferences screen family. The final entry is Privacy 
 | 7 | [S07 Life Notes](images/view-ui-ux/edb/S07.png) | B, D |
 | 8 | [S08 Preferences](images/view-ui-ux/edb/S08.png) | D |
 
-### 4.4 Native implementation reference
+## 5. Planned Design Changes
 
-The following individual screenshots show the native implementation used in the final walkthrough. Their S01–S08 labels map them to E-DB screen families; they are current-app screenshots. The [interactive native screen map](files/DreamLog_Flow_Map.html) provides the larger connected view and screenshot inspection.
+These changes extend the native baseline shown in section 1. They are target behavior for implementation, not current app capabilities.
 
-| Flow | Entry screen | Next screen | Transition and return |
-| --- | --- | --- | --- |
-| A · Capture and browse | ![S01 Journal — native screen](images/view-ui-ux/screens/journal.png) | ![S02 Dream Editor — native screen](images/view-ui-ux/screens/capture-edit.png) | + opens a new dream; a saved dream opens S03 then Edit opens S02. Done returns to the caller; failed saves retain a draft. |
-| B · Reflect and discuss | ![S03 Dream Detail — native screen](images/view-ui-ux/screens/detail.png) | ![S04 Discussion — native screen](images/view-ui-ux/screens/conv.png) | Conversation opens discussion for this dream. Back returns to detail. Message actions open the shared editors. |
-| B · Inspect context | ![S03 Information used — native screen](images/view-ui-ux/screens/sources.png) | ![S07 Note — native screen](images/view-ui-ux/screens/note.png) | A used-source link opens its record and returns to the source context. The target add/undo chooser is specified in §5.3. |
-| C · Correct patterns | ![S06 Pattern list — native screen](images/view-ui-ux/screens/patterns.png) | ![S06 Pattern detail — native screen](images/view-ui-ux/screens/pattern-controls.png) | Select a pattern, inspect evidence, rename/dismiss/split, then return to the list. A supporting dream opens S03. |
-| D · Keep life context | ![S07 Life notes — native screen](images/view-ui-ux/screens/notes.png) | ![S07 Note editor — native screen](images/view-ui-ux/screens/editor.png) | Add note or Edit opens the shared fields. Save returns to the caller; closing unsaved edits resolves save/discard/continue. |
-| E · Privacy and deletion | ![S08 Settings — native screen](images/view-ui-ux/screens/settings.png) | ![S08 Delete journal — native screen](images/view-ui-ux/screens/delete.png) | Settings exposes context permission and deletion. Cancel preserves the journal; successful deletion returns to first launch. |
+### 5.1 Remaining work at a glance
 
-### 4.5 Visuals flow — S05 design target
+| Area | Documented native behavior |Remaining design work |
+| --- | --- | --- |
+| Capture and editing | Shared dream editor, title editing, drafts and save recovery | Unified labeled Edit and consistent bottom Save/Cancel across dreams and notes (C1/C10); voice capture extension |
+| Detail organization | Folding, Arrange sections, AI use last | Target Delete Dream placement after AI use; baseline has deletion near the date |
+| Discussion | Add to dream and Remember in profile open editors | Tone/perspective extension; manual attachment is not supplied by these actions |
+| Analysis context | Information used exposes actual sources | Add/undo selection and explicit next-analysis input state (C6) |
+| Life notes | Dedicated tab, Add, search, read/edit, photos and unsaved-change handling | Uniform Edit sheet presentation (C10) |
+| Patterns | Supporting dreams, rename, per-dream dismiss, split | Keep whole-pattern hide/restore distinct if added; manual pattern creation is not in the native flow |
+| Images | No native image workspace in this baseline | Implement S05 and its journal preview integration (C5) |
+| Privacy | Notice, Settings, global history and item controls, journal deletion | Verify discoverability after the target detail-layout changes |
+
+### 5.2 Consistent dream and note editing — C1/C10
+
+Use one labeled Edit action to open title and body in the same sheet. Keep Save and Cancel together at the bottom for both record types. Creating and editing share fields; editing updates the same record. Preserve the caller so a successful save returns to the originating dream, note list, or discussion.
+
+Cancel closes an unchanged editor. With unsaved edits, offer Save and close, Discard, or Keep editing. Failed saves retain entered text and photos and allow retry; prevent duplicate submissions. Preserve recoverable dream drafts unless the user explicitly discards them.
+
+This extends the existing editors using E-DA §§2–3's shared-form rationale and addresses F1/F10, particularly T03 and T21.
+
+### 5.3 Select life notes for the next analysis — C6
+
+Place Supporting life notes (n) › beside Analysis. Separate **Used in this analysis**, which shows the recorded source set, from **For next analysis**, which allows eligible notes to be added or selection changes undone. Opening a source record does not select it. Closing without applying leaves the selection unchanged.
+
+Applying a changed selection exposes Generate based on new life notes. Only deliberate regeneration uses that selection; update the used-source list after success. A failure preserves the old analysis and pending choice for retry. If regeneration resets discussion context, confirm that consequence before proceeding.
+
+Excluded or globally disallowed notes cannot be selected. Show the reason instead of enabling permission silently. Edits to source records or permissions mark affected analysis context stale. This extends the current source inspector using E-DA §§4/7's distinction between inputs and evidence and addresses T23's 12.2 taps against 6 expected and 40% reported success.
+
+### 5.4 Generate, keep, and manage images — C5
+
+Dream detail opens a single image workspace containing editable scene description, style, result, and kept versions. Generate shows progress and then an unkept result; failure retains the prompt for retry. Regenerate replaces only the unkept result. Keep saves a distinct version with its prompt and style.
+
+Selecting a kept version exposes Set Journal Preview and Delete Image. The active preview is visibly selected. Deletion confirms the chosen version and preserves other images and dream text. Deleting the active preview falls back to another kept image or the default icon. Back returns to the same dream.
 
 ```mermaid
 flowchart TD
@@ -216,97 +276,23 @@ flowchart TD
 
 Generation and keeping are separate transitions. Returning to the dream preserves kept versions. Selecting a preview changes the journal card without changing the dream text.
 
-## 5. UIUX Design Implementation
+This follows E-DA §5's image lifecycle and addresses T13–T15. The original S05 screen is shown in section 4; it is not a native implementation screenshot.
 
-The following contracts specify the intended behavior after redesign. They translate the design decisions into screen behavior, action outcomes, and recovery rules.
+### 5.5 Detail layout and privacy controls — C7
 
-### 5.1 Shared navigation and editing
+Keep the implemented folding, arrangement, and AI-use section. Move Delete Dream from its current location near the date to after AI use in the target layout. Keep deletion visually separate from permission changes and retain its confirmation.
 
-- Keep the caller when opening an editor: Journal, dream detail, Life notes, or discussion. Successful save returns to that caller and refreshes the changed record.
-- Use one labeled Edit action for a saved dream or note. Present title and body together, with optional metadata below and Save/Cancel together at the bottom.
-- Create and Edit share fields. Save updates the existing record when editing; it must not create a duplicate. Nonblank text is required for a dream; a life note can contain text or a photo.
-- Cancel with no changes closes the sheet. With changes, offer Save and close, Discard, or Keep editing. Discard leaves the committed record unchanged. Unsaved dream capture remains recoverable unless the user explicitly discards the draft.
-- Saving failure preserves entered content and keeps a retry path. Disable duplicate submission while saving. A processing indicator must not hide already saved writing.
-- Keep readable labels, native text sizing, sufficient touch areas, and textual state labels alongside color. Use one scrollable content area rather than nested horizontal controls.
+Global context permission remains in Settings; item-level exclusion remains on the dream or note. Exclusion overrides global access without deleting saved writing. This applies E-DA §§3/7 and responds to the discovery problems in T24–T26.
 
-These rules extend E-DA §§2–3 and §8 and implement C1/C10 in response to F1/F10.
+### 5.6 Other extensions from E-DA
 
-### 5.2 Record and browse — S01/S02
+**Voice capture:** keep Record → Stop → review/edit transcript → Insert inside the dream editor. Discard removes the unaccepted recording/transcript; denied microphone access leaves typing available. Transcription must not replace typed text silently or block saving available writing (E-DA §4).
 
-Journal shows date, title, preview or default icon, and a text excerpt. Search and date/mood/tag filters update the same list. Opening a result and returning preserves query, filters, and position. No matches keeps these controls available and offers clearing them. Meaning-search failure retains the query and permits text matching.
+**Discussion perspectives:** add visible tone and perspective choices to the existing discussion flow, with labeled replies and per-role progress/failure states (E-DA §5). The current message actions continue to open editors for review; they do not attach an existing note to a chat turn.
 
-Home Type a dream and center + open a new dream. The editor prioritizes dream text, then title/date/mood/tags. Existing dreams open with committed values. Saving preserves writing immediately; analysis appears separately when ready. A failed server save retains the draft for retry.
+**Pattern operations:** the current Dismiss removes a supporting dream from a grouping. If whole-pattern Hide/Restore from E-DA §6 is added, label it separately. Manual pattern creation is not supplied by the global + action.
 
-The voice extension stays inside S02: Record → Stop → review/edit transcript → Insert. Discard removes the unaccepted recording/transcript; permission denial leaves typing available. Transcription must not silently replace typed text or block saving available writing. This retains E-DA §4's fast-capture rationale; T01/T02 support retaining accessible capture while F1 motivates the unified editor.
-
-### 5.3 Read, inspect context, and update analysis — S03
-
-The page prioritizes original writing, summary/analysis, and contextual actions. Headings fold each section. Arrange sections reorders content while leaving AI use last; Delete Dream follows it in the target layout. Remove More and the separate Annotate action. Editing writing uses S02; personal life context uses S07.
-
-Place Supporting life notes (n) › beside Analysis. The sheet separates **Used in this analysis** from **For next analysis**. The first shows the recorded source set and links to those records. The second permits adding eligible notes and undoing selection changes. Closing without applying leaves the input selection unchanged; applying a changed selection exposes Generate based on new life notes. Generating uses that selection and updates the used-source list only after success.
-
-Excluded or globally disallowed notes cannot be selected. Show the reason rather than silently enabling permission. Inspecting a note does not change selection. Changing selected inputs does not rewrite an existing analysis until regeneration. Failure preserves the old analysis and pending choice for retry. A successful update replaces the analysis; if it resets discussion context, confirm that consequence before proceeding.
-
-Dream edits mark the previous analysis Outdated. Source or permission changes mark affected context stale. Show processing, failure, and completion within the analysis section, without blocking reading. This applies E-DA §§4/7's distinction between inputs and evidence and addresses F7–F9 through C4/C6/C7.
-
-### 5.4 Discussion — S04
-
-Open discussion from its owning dream. Send displays the user's message and an in-progress reply; failure offers retry without losing the question. Start afresh begins a new context while retaining visible earlier messages. Back returns to the same dream.
-
-On a user message, Add to dream opens the dream editor with the proposed addition; Remember in profile opens a Life note editor with copied text. The Life note destination is made explicit in that editor. Nothing is committed until Save. Cancel returns to discussion without changing the dream or creating a note. Saving returns to discussion with confirmation of the destination.
-
-The redesign removes the composer +. It does not silently attach notes or enable context permissions. Visible tone/perspective controls from E-DA §5 remain an extension beyond the walkthrough's single discussion flow. The shared-editor handoff retains E-DA's review-before-save principle and responds to T11/T12.
-
-### 5.5 Generate, keep, and manage images — S05
-
-S03 opens one workspace containing scene description, style, current result, and kept versions. The editable scene description is the image request input. Generate shows progress and then an unkept result; failure retains the prompt and permits retry. Regenerate replaces only the unkept result.
-
-Keep saves a distinct version with its scene/style and adds a visible thumbnail. Selecting a kept version exposes Set Journal Preview and Delete Image. The chosen preview is visibly selected. Deletion names the selected version and requires confirmation; cancel preserves it. Deleting the active preview falls back to another kept image, or the default icon when none remain. Other images and dream text remain unchanged. Back returns to the same dream.
-
-This implements C5 with E-DA §5's separate generate/keep/version states. T13/T14 show why successful generation alone must not look like a completed save or preview choice.
-
-### 5.6 Explore and correct patterns — S06
-
-Pattern list and Home Garden open the same pattern detail and supporting-dream evidence. Count distinct supporting dreams. A recurring pattern requires at least two eligible dreams; a resulting one-dream group is labeled Not yet recurring.
-
-Keep Rename, Dismiss, and Split beside the evidence. Rename changes the label without editing dream text. Dismiss identifies the supporting dream being removed from the grouping. Split lets the user choose evidence for the new group, name it, and review the membership before Save; reject an empty or unchanged split. Cancel leaves membership unchanged. Opening an evidence dream and returning restores the pattern context.
-
-The final native walkthrough uses dismissal of a supporting dream. E-DA's whole-pattern Hide/Restore is a separate operation and must not be represented by an ambiguously labeled evidence-dismiss control. The center + continues to create a dream, not a manual pattern. These decisions preserve E-DA §6's evidence-centered corrections while implementing C9 and addressing F10.
-
-### 5.7 Add and edit life context — S07
-
-Life notes has its own tab, visible Add note action, and search/filter controls. Meaning-ranked search stays within the note list. A note opens in read mode; Edit opens a sheet with title, text, event date, ongoing status, photos, and item permission. New notes use the same form. A blank title uses a readable fallback based on available content.
-
-Save returns to the note list/read view or originating discussion, according to entry. Closing unsaved changes offers Save and close, Discard, or Keep editing. Failed saves preserve text and photos in the editor. Delete Note confirms the selected record and returns to the list; it does not delete the discussion from which the note originated. Source links preserve the navigation return path.
-
-This carries E-DA §§3/6's shared note form into C2/C8/C10. Life notes is the single destination for saved life context, including content retained from discussion.
-
-### 5.8 Privacy, permissions, and deletion — S08
-
-First launch shows the privacy notice before Home. Acknowledge permits entry; a changed notice requires acknowledgment again. On a renewed notice, a previous user may delete the journal without accepting the new text. Ordinary requests remain gated until acknowledgment.
-
-Settings exposes the global Use life notes and earlier dreams switch, Profile, the privacy text, and Delete my journal. Dream and note screens expose item-level AI use. An excluded item remains excluded even when global history access is on. Turning access off does not delete saved writing. Keep the global and item settings separately labeled so their different effects are visible.
-
-Deleting one dream confirms its removal and associated content; separately saved Life notes remain. Deleting the whole journal confirms the scope, shows progress, and returns to first launch only after successful server deletion and local cleanup. Failure offers retry; cancellation preserves data when still available. Profile edits require Save profile.
-
-The final launch gate and combined history setting supersede E-DA's Record First shortcut and separate history/notes toggles. E-DA §7's permission hierarchy remains the rationale. T24–T26 support clearer placement and explanation through C7.
-
-## 6. Implementation Status and Verification
-
-The native baseline documented in the existing wiki is commit `99f5e65`, reviewed November 11. Final UIUX documents those native workflows; Changes to UIUX Design specifies further refinements. The following distinction keeps the design target actionable.
-
-| Area | Documented native behavior | Remaining design work |
-| --- | --- | --- |
-| Capture and editing | Shared dream editor, title editing, drafts and save recovery | Unified labeled Edit and consistent bottom Save/Cancel across dreams and notes (C1/C10); voice capture extension |
-| Detail organization | Folding, Arrange sections, AI use last | Target Delete Dream placement after AI use; baseline has deletion near the date |
-| Discussion | Add to dream and Remember in profile open editors | Tone/perspective extension; manual attachment is not supplied by these actions |
-| Analysis context | Information used exposes actual sources | Add/undo selection and explicit next-analysis input state (C6) |
-| Life notes | Dedicated tab, Add, search, read/edit, photos and unsaved-change handling | Uniform Edit sheet presentation (C10) |
-| Patterns | Supporting dreams, rename, per-dream dismiss, split | Keep whole-pattern hide/restore distinct if added; manual pattern creation is not in the native flow |
-| Images | Image generation/version/preview workflow specified in E-DA and the redesign | Implement S05 and its journal preview integration (C5) |
-| Privacy | Notice, Settings, global history and item controls, journal deletion | Verify discoverability after the target detail-layout changes |
-
-### Acceptance checks for the revised design
+### 5.7 Acceptance checks for the revised design
 
 | Scenario | Expected outcome | Basis |
 | --- | --- | --- |
