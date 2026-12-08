@@ -1,6 +1,6 @@
 # Code Review
 
-Module ownership follows the team's feature assignments in [Final UIUX, slide 3](https://docs.google.com/presentation/d/1RLcQTLIG8DcYC0CCPx4fzDN3INxJGl8yOjgIWnNuqoU/edit), mapped to the current codebase. Each primary owner prepares to locate, explain, justify and modify their modules, including their failure paths and tests. Backup speaker assignments are **TBD**. Each member will back up one or two primary owners, and every primary owner will have a backup.
+Module ownership follows the team’s [Trello feature assignments](https://trello.com/b/cxQWQ9NF/shuttlecode), checked against the team-provided export on 8 December 2026, mapped to the current codebase. Each primary owner prepares to locate, explain, justify and modify their modules, including their failure paths and tests. The existing backup assignments are retained in the table below, with one backup role per member.
 
 ## Primary owners and backup speakers
 
@@ -13,6 +13,20 @@ Each Trello card links to the exact lines of code on `main` that implement it; t
 | Yushan Wei | Analysis/context, life notes/photos, Profile and related AI source controls | [Add a dated life note](https://trello.com/c/dAE6Cxjt), [Automatic dream analysis with its sources](https://trello.com/c/ReBqe5jU), [Include life notes in a dream's analysis](https://trello.com/c/8inxSMm5), [Exclude a dream or note from AI use](https://trello.com/c/cRlC2DIQ) | Zhe Nie |
 | Zhe Nie | Launch, identity, privacy/settings/deletion, API transport, database/runtime and deployment | [Start the server](https://trello.com/c/BkcZve2Y), [Set up the journal on first launch](https://trello.com/c/1MSy5lEA), [Open settings](https://trello.com/c/QzqGEDSv) | Zimo Zhu |
 | Zimo Zhu | Journal browsing/filtering, dream detail UI, home/garden rendering, shell and shared presentation | [Browse the dream journal](https://trello.com/c/et7zFmjp), [Reopen a saved dream](https://trello.com/c/pRtu3ptB), [Edit a saved dream](https://trello.com/c/anQRPZmV), [Filter the journal by date or tag](https://trello.com/c/s4XhRMCF), [Delete a dream with confirmation](https://trello.com/c/0xTW6p9d) | Liangzhao Chen |
+
+## MVP ownership and review paths
+
+The MVP cards add the following review paths to the Skeletal coverage above. Each path includes its shared transport, permission checks and failure handling; the table identifies feature ownership rather than exclusive authorship of every referenced file.
+
+| Primary owner | Completed MVP cards | Implementation to explain |
+| --- | --- | --- |
+| Liangzhao Chen | [Keep an image version](https://trello.com/c/aqjjRATy) | `Visuals.swift`, `visuals.py`, `dream_visuals`: retain generated results across navigation/restart and tie each result to its scene and source revision |
+| Danqi Hu | [Ask a follow-up question](https://trello.com/c/D1DFZvaM), [Save a fact from a discussion](https://trello.com/c/g55LHLmR) | `Discussion.swift`, `discussion.py`, `streams.py`: streamed replies, persisted context, and explicit handoff to editors |
+| Yushan Wei | [Natural-language search](https://trello.com/c/M4AE2z4c), [Voice and editable transcript](https://trello.com/c/J6AVELYH) | `JournalModel.swift`, `dreams.py`, `Dictation.swift`, `DreamEditor.swift`: ranked retrieval and on-device speech feeding the ordinary text-save path |
+| Zhe Nie | [Include similar earlier dreams](https://trello.com/c/qHX6xdEg), [Generate a scene image](https://trello.com/c/ODiiIOcr) | `analysis.py`, `visuals.py`, `providers.py`, `tasks.py`: eligible historical retrieval, citations, image dispatch and revision/permission checks |
+| Zimo Zhu | [Set dream preview](https://trello.com/c/5APZrO7x), [Delete image version](https://trello.com/c/sgTbynbH) | `Visuals.swift`, `JournalView.swift`, `visuals.py`: selecting a saved preview without generation, authenticated loading and image deletion |
+
+Source links for these modules and the surrounding data flow are in [[Project Architecture and Features]] and [[View UI/UX|View-UI-UX]].
 
 ## Tests, configuration and supporting files
 
@@ -34,4 +48,4 @@ Documentation belongs to the owner of its corresponding feature; Zhe Nie coordin
 - **Zhe:** Keychain → privacy gate → Bearer resolution → owner-scoped request; startup/migration; delete server journal → local cleanup/recovery.
 - **Zimo:** Home/tab navigation → journal filter/detail → editor/source/discussion navigation; empty/error states; folding and section order.
 
-Planned voice, images, versions and previews retain the feature assignments in [[Team Roster]]; they are not counted as implemented module coverage. The backup table remains editable as the team finalizes its review schedule.
+Voice input (`Dictation.swift`), generated images (`Visuals.swift`, `visuals.py`) and preview selection are present in the inspected December source. Final contribution descriptions follow the Trello assignments in [[Team Roster]]; the table above preserves the existing Skeletal review coverage. The backup table remains editable as the team finalizes its review schedule.
