@@ -10,7 +10,7 @@ Capture dreams, explore recurring patterns and reflect using permitted personal 
 2. [[Project Architecture and Features]] — engine diagrams, features and source code.
 3. [[View UI/UX|View-UI-UX]] — navigation, screenshots and usability-backed design.
 4. [[Team Roster]] — contributions linked to Trello cards.
-5. [[Code Review]] — Trello board and feature assignments.
+5. [[Code Review]] — feature ownership, Skeletal/MVP Trello cards and backup speakers.
 6. [[LLM Exhibits]] — scoping audit, summaries and full original exhibits.
 7. [[AGENTS.md, Honor Code, and Peer-Review Pledge|AGENTS.md,-Honor-Code,-and-Peer-Review-Pledge]] — current instructions and signed pledge.
 8. [[Whole Project Video]] — full-project presentation and demo.
