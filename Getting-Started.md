@@ -1,5 +1,11 @@
 # Getting Started
 
+<img src="https://raw.githubusercontent.com/wiki/ShuttleCode-DreamLog/ShuttleCode/images/view-ui-ux/screens-2026-12-09/home.png" width="300" alt="DreamLog Home: record a dream, reopen the latest entry and explore recurring patterns">
+
+DreamLog is an iPhone dream journal. Capture a dream by voice or text, revisit your journal, and explore AI summaries, discussions and recurring patterns. Life notes add context you choose, while privacy controls let you decide what AI can use.
+
+[Watch the project demo](https://youtu.be/pLRb9Q6skvM).
+
 DreamLog runs as a native iOS app with a Python HTTPS backend. Follow these steps to run both on your Mac.
 
 ## 1. Set up your environment
