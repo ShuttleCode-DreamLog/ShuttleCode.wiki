@@ -41,13 +41,13 @@ Open `ios/DreamLog.xcodeproj`, select the **DreamLog** scheme and boot an iPhone
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl keychain booted add-root-cert backend/.local/server.crt
 ```
 
-Choose **Product → Run** in Xcode. Acknowledge the privacy notice, then create a sample dream. No third-party Swift packages need to be installed. Use invented sample data for the course build; test voice input on a supported device with microphone access enabled.
+Choose **Product → Run** in Xcode. Acknowledge the privacy notice, create an account or sign in, then create a sample dream. No third-party Swift packages need to be installed. Use invented sample data for the course build; test voice input on a supported device with microphone access enabled.
 
-Debug builds connect to your local backend; Release builds use the course server. To run on a physical phone, configure a reachable HTTPS address and trusted certificate using the [device setup guide](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/4ffed0c/docs/LocalDevelopment.md).
+Both Debug and Release builds connect to `https://127.0.0.1:8443`. The course VM was retired on 6 December 2026. To run on a physical phone, configure a reachable HTTPS address and trusted certificate using the [device setup guide](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/docs/LocalDevelopment.md).
 
 ## Dependencies
 
-The launcher installs all backend packages from [pyproject.toml and the lockfile](https://github.com/ShuttleCode-DreamLog/ShuttleCode/tree/4ffed0c/backend). Apple frameworks come with Xcode’s iOS SDK.
+The launcher installs all backend packages from [pyproject.toml and the lockfile](https://github.com/ShuttleCode-DreamLog/ShuttleCode/tree/42da6a2/backend). Apple frameworks come with Xcode’s iOS SDK.
 
 | Layer | Direct dependencies |
 | --- | --- |
@@ -55,10 +55,8 @@ The launcher installs all backend packages from [pyproject.toml and the lockfile
 | Backend | Starlette, Granian, uvloop, aiosqlite, sqliteai-vector, httpx with HTTP/2, msgspec, sse-starlette, tzdata |
 | AI | Google Cloud CLI for local authentication; Vertex AI text, embedding and image APIs |
 | Testing | Swift Testing, XCTest, pytest, pytest-asyncio |
-| Tools | Xcode, Git, uv, Python 3.14, OpenSSL; Ubuntu and systemd for deployment |
+| Tools | Xcode, Git, uv, Python 3.14, OpenSSL |
 
-## Deployment and testing
+## Testing
 
-For Ubuntu, use the repository’s [deployment guide](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/4ffed0c/docs/ProductionTransition.md#ubuntu-deployment-artifacts) and [systemd unit](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/4ffed0c/backend/deploy/dreamlog.service). Install locked packages with `uv sync --locked`; configure `DATA_DIR`, `VERTEX_PROJECT`, `TEXT_MODEL`, `EMBEDDING_MODEL`, `TLS_CERT`, `TLS_KEY` and `PORT` in `/home/ubuntu/.env.sys`. The example environment file omits the required model settings. Give the VM service account Vertex AI access; SQLite initializes automatically at startup.
-
-See the [local development guide](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/4ffed0c/docs/LocalDevelopment.md) for test commands, certificate setup and troubleshooting.
+See the [local development guide](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/docs/LocalDevelopment.md) for test commands, certificate setup and troubleshooting.

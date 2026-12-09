@@ -1,20 +1,18 @@
-# DreamLog Project Wiki
+# DreamLog
 
-DreamLog is our EECS 498.2 Mobile Design Experience project: capture dreams, revisit their evidence, and reflect with permitted personal context.
-
-Current documentation baseline: **8 December 2026**, inspected source `main` at [`4ffed0c`](https://github.com/ShuttleCode-DreamLog/ShuttleCode/commit/4ffed0c), backend schema v12. Current behavior and planned extensions are identified separately.
-
-This wiki follows the [Final Project Documentation specification](https://eecs4982.eecs.umich.edu/mde/FinalDoc), revised 19 November 2026. Getting Started provides the reproducible build and setup; Architecture explains the engine with source references; View UI/UX connects screen behavior to the usability study. The implementation baseline identifies inspected source, not a new deployment or test run.
+Capture dreams, explore recurring patterns and reflect using permitted personal context.
 
 [Watch the Whole Project Video](https://youtu.be/pLRb9Q6skvM).
 
-## Contents
+## Documentation
 
-1. [[Getting Started]] — local backend, iOS setup, dependencies, verification and deployment.
-2. [[LLM Exhibits]] — EGM scoping history and UIUX synthesis references.
-3. [[Project Architecture and Features]] — current scope, system design, contracts and implementation map.
-4. [[View UI/UX|View-UI-UX]] — usability evidence, design decisions, flow diagrams and dated native screenshots.
-5. [[Team Roster]] — team members and feature responsibilities.
-6. [[Code Review]] — module owners, tests, review paths and backup speakers.
-7. [[AGENTS.md, Honor Code, and Peer-Review Pledge|AGENTS.md,-Honor-Code,-and-Peer-Review-Pledge]] — current coding instructions and preserved pledge.
-8. [[Whole Project Video]] — team-provided YouTube presentation and full-project demo.
+1. [[Getting Started]] — install and run the app and backend.
+2. [[Project Architecture and Features]] — engine diagrams, features and source code.
+3. [[View UI/UX|View-UI-UX]] — navigation, screenshots and usability-backed design.
+4. [[Team Roster]] — contributions linked to Trello cards.
+5. [[Code Review]] — modules, review paths and backup speakers.
+6. [[LLM Exhibits]] — scoping audit, summaries and full original exhibits.
+7. [[AGENTS.md, Honor Code, and Peer-Review Pledge|AGENTS.md,-Honor-Code,-and-Peer-Review-Pledge]] — current instructions and signed pledge.
+8. [[Whole Project Video]] — full-project presentation and demo.
+
+Prepared for the [Final Documentation specification](https://eecs4982.eecs.umich.edu/mde/FinalDoc). Implementation descriptions use source [`42da6a2`](https://github.com/ShuttleCode-DreamLog/ShuttleCode/commit/42da6a2), schema v16; screenshots carry their own capture date.
