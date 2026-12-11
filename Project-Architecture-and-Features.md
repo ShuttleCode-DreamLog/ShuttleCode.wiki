@@ -88,7 +88,7 @@ Server-side provider calls centralize credentials and permission-aware context. 
 
 ![Source save, queued AI work, revision check, output persistence and screen refresh](https://raw.githubusercontent.com/wiki/ShuttleCode-DreamLog/ShuttleCode/images/final-doc/processing.png)
 
-Background work stores its status in SQLite. Before attaching a result, the worker rechecks source revision and permission; deleted or obsolete inputs cannot regain a current output. Task-change SSE events refresh waiting screens without a polling timer. Failed AI work leaves the saved account readable.
+The diagram follows one save through the blocks above, in order: the source record is stored, AI work is queued, the worker rechecks revision and permission, the output is saved, and the waiting screen refreshes. The Persistent task worker section explains each step.
 
 Code: [tasks.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/backend/tasks.py), [db.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/backend/db.py), [schema.sql](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/backend/schema.sql), [config.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/backend/config.py), [main.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/backend/main.py), [APIClient.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/ios/DreamLog/APIClient.swift).
 
