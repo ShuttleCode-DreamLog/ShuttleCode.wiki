@@ -4,7 +4,7 @@
 
 DreamLog is an iPhone dream journal. Capture a dream by voice or text, revisit your journal, and explore AI summaries, discussions and recurring patterns. Life notes add context you choose, while privacy controls let you decide what AI can use.
 
-[Watch the final project presentation and demo](https://youtu.be/nVqI2iSnUSc).
+[Watch the final project presentation and demo](https://youtu.be/O2HfdTB540g).
 
 DreamLog runs as a native iOS app with a Python HTTPS backend. Follow these steps to run both on your Mac.
 
