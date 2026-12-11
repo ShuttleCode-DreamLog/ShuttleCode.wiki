@@ -66,6 +66,10 @@ Code: [NotesView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob
 
 ![Create an image from a dream: Open dream detail → Expand Visuals](https://raw.githubusercontent.com/wiki/ShuttleCode-DreamLog/ShuttleCode/images/view-ui-ux/flows/visuals.png)
 
+![Keep or remove the image: Saved result → Use or delete it](https://raw.githubusercontent.com/wiki/ShuttleCode-DreamLog/ShuttleCode/images/view-ui-ux/flows/visuals-result.png)
+
+The second pair of screens was captured on 11 December 2026 from the same source, with the image returned by a live Generate image request for the sample dream.
+
 Visuals keeps the scene, generation state and saved results together, addressing the T13–T14 confusion between creating, keeping and choosing an image. The scene starts with editable dream text. Completed images are retained automatically and labeled creative interpretations; there is no separate Keep step. Set as dream preview reuses a saved image. Delete image confirms removal and cancels pending work. Retrying uncertain generation requires confirmation because the previous attempt may already have consumed allowance.
 
 Code: [Visuals.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/ios/DreamLog/Visuals.swift), [visuals.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/backend/visuals.py), [JournalView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/ios/DreamLog/JournalView.swift).
