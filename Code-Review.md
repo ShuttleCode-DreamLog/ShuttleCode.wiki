@@ -48,4 +48,4 @@ Documentation belongs to the owner of its corresponding feature; Zhe Nie coordin
 - **Zhe:** Keychain → privacy gate → Bearer resolution → owner-scoped request; startup/migration; delete server journal → local cleanup/recovery.
 - **Zimo:** Home/tab navigation → journal filter/detail → editor/source/discussion navigation; empty/error states; folding and section order.
 
-Voice input (`Dictation.swift`), generated images (`Visuals.swift`, `visuals.py`) and preview selection are present in the inspected December source. Final contribution descriptions follow the Trello assignments in [[Team Roster]]; the table above preserves the existing Skeletal review coverage. The backup table remains editable as the team finalizes its review schedule.
+Final contribution descriptions follow the Trello assignments in [[Team Roster]]; the table above preserves the existing Skeletal review coverage.
