@@ -32,7 +32,7 @@ Code: [JournalView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/bl
 
 ![Choose analysis context: Find Analysis → Review sources](https://raw.githubusercontent.com/wiki/ShuttleCode-DreamLog/ShuttleCode/images/view-ui-ux/flows/sources.png)
 
-Dream detail separates the original account, tags, AI summary, analysis and permissions. Summary opens expanded; the other sections begin folded and can be rearranged to reduce scrolling. AI use stays last. The summary remains AI-authored. Tags come from the shared library, and new suggested labels require explicit saving before attachment.
+Dream detail separates the original account, tags, AI summary, analysis and permissions. Summary opens expanded; the other sections begin folded and can be rearranged to reduce scrolling. AI use stays last. Delete Dream sits beneath it at the foot of the page, away from the everyday controls, and asks for confirmation in a dialog that says the analyses of other dreams and the discussion replies written with this dream are removed too. The summary remains AI-authored. Tags come from the shared library, and new suggested labels require explicit saving before attachment.
 
 Supporting life notes sits beside Analysis because chosen-note analysis in T23 took 12.2 taps against 6 expected, with reported success of 40%. The source sheet links to records used and supports adding/removing notes or undoing a choice for the next Update Analysis. Earlier dreams can appear as cited historical context. Global history and item permissions still apply.
 
