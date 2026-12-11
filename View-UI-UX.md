@@ -50,7 +50,7 @@ Code: [Discussion.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blo
 
 ![Explore a recurring pattern: Explore the Garden → Inspect its evidence](https://raw.githubusercontent.com/wiki/ShuttleCode-DreamLog/ShuttleCode/images/view-ui-ux/flows/patterns.png)
 
-The list and Garden open the same pattern detail, where users inspect supporting dreams and correct a grouping. Rename and Split sit beside the evidence because debriefs identified those actions as difficult. Supporting dreams allows membership changes; Dismiss hides the group without deleting journal entries and prevents it from being offered again. The contextual + creates a named group from at least two dreams.
+The list and Garden open the same pattern detail, where users inspect supporting dreams and correct a grouping. Rename and Split sit beside the evidence because debriefs named them among the hardest tasks: splitting a pattern in T17 took 4.0 taps against 2 expected, and renaming one in T16 took 4.8 against 4. Supporting dreams allows membership changes; Dismiss hides the group without deleting journal entries and prevents it from being offered again. The contextual + creates a named group from at least two dreams.
 
 Code: [PatternsView.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/ios/DreamLog/PatternsView.swift), [Bubbles.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/ios/DreamLog/Bubbles.swift), [patterns.py](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/42da6a2/backend/patterns.py).
 
@@ -78,7 +78,7 @@ Code: [Visuals.swift](https://github.com/ShuttleCode-DreamLog/ShuttleCode/blob/4
 
 ![Manage privacy and the account: Open Settings → Choose an action → Return to the notice](https://raw.githubusercontent.com/wiki/ShuttleCode-DreamLog/ShuttleCode/images/view-ui-ux/flows/settings.png)
 
-Settings shows the account email, Sign out, history switch, editable Profile and the same privacy text as first launch. Sign out removes this phone’s copy and retains the server account. Item-level AI controls stay on each dream or note, addressing the study’s confusion between global and individual permissions. Profile fields do not automatically enter AI context.
+Settings shows the account email, Sign out, history switch, editable Profile and the same privacy text as first launch. Sign out removes this phone’s copy and retains the server account. Item-level AI controls stay on each dream or note, addressing the confusion between global and individual permissions in T24–T26: excluding a dream from AI use succeeded 40% of the time in T24 and excluding a life note 62% in T25, while the global switch in T26 reached 90%. Profile fields do not automatically enter AI context.
 
 Delete my journal confirms the scope, deletes the account and server journal, then clears local data and identity before returning to the notice and sign-in flow. Failure offers retry; Erase this phone only is a separate recovery action and does not claim server deletion. Failed edits retain input, and failed AI work leaves the original account readable.
 
