@@ -2,7 +2,7 @@
 
 Capture dreams, explore recurring patterns and reflect using permitted personal context.
 
-[Watch the Whole Project Video](https://youtu.be/pLRb9Q6skvM).
+[Watch the final Whole Project Video](https://youtu.be/nVqI2iSnUSc).
 
 ## Documentation
 
