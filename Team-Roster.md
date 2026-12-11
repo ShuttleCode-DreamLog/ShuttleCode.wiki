@@ -4,7 +4,7 @@ Contributions follow the 19 Skeletal and nine MVP feature assignments in the tea
 
 ## Liangzhao Chen — leonzc
 
-Liangzhao leads the project's database work. He wrote most revisions of the backend's SQLite schema, including the pattern, vector and task tables that the AI features build on, and kept every revision an additive upgrade applied in one transaction so that existing journals survive. He also built the persistent task worker that queues AI work beside each save, tested many users writing and reading at once, and deployed updates to the course server while the team used it. On the feature side he handles [dream capture and saving](https://trello.com/c/8pXpCKfY), [queued synchronization](https://trello.com/c/KcGb280v) and [retaining image versions](https://trello.com/c/aqjjRATy), which preserve writing across interrupted saves, reconcile revisions and keep generated images available when users return.
+Liangzhao handles [dream capture and saving](https://trello.com/c/8pXpCKfY), [queued synchronization](https://trello.com/c/KcGb280v) and [retaining image versions](https://trello.com/c/aqjjRATy), preserving writing across interrupted saves and reconciling revisions. He also extended the backend's SQLite schema through additive, single-transaction upgrades, so existing journals survive as later features add their tables.
 
 ## Danqi Hu — danqihu
 
