@@ -30,22 +30,285 @@ The original exhibits document the static-screen design baseline. The later stud
 
 ## One-Page Summaries
 
-The following summaries follow the recorded exhibit sequence. The full exhibits below preserve the original proposals and critiques; current implementation is documented in [[Project Architecture and Features]].
+### E-A - Interview Pain Points
 
-| Exhibit | Summary |
-| --- | --- |
-| E-A · Interview pain points | Identifies fading details, unanswered questions, unsettling dreams, limited responses and sensitive content. Counts describe reported experiences, not willingness to adopt an app; priorities remain provisional. |
-| E-B · Features and value | Proposes nine features around capture, reflection and continuity. Capture, journal and reflection form the core; creative enjoyment is distinct from psychological insight, and the ranking is not a build order. |
-| G-A · Pain-point review | Separates forgetting from demand, qualifies distress and dissatisfaction, and recognizes enjoyment as a motivation. E-A retains its five-point structure with narrower claims. |
-| G-B · Feature review | Emphasizes the journal’s standalone value, questions the forum’s inferred priority and asks for a clearer advantage over separate recording and AI tools. E-B retains its order with stronger qualifications. |
-| E-C · Initial design | Proposes a private journal with optional AI, voice capture, reflection, forum, patterns and visuals. Original accounts remain separate from generated content; failures preserve sources. |
-| G-C · Design review | Calls for a stronger capture–return–reflect loop, clearer forum purpose, simpler post-save choices and explicit personal-context management. Selected changes inform E-D. |
-| E-D · Final feature specification | Combines seven features around a lasting journal. It distinguishes confirmed life notes from suggestions and requires source tracking, permission controls and protection against late results after deletion. |
-| E-E · Base-scope evaluation | Compares C (patterns), B (forum) and A (capture/reflection): recorded scores 35.0, 20.0 and 16.7 with 6, 6 and 10 nodes against T = 5. Node counts describe components, not development effort. |
-| G-D · Architecture review | Requires explicit inputs, outputs, dependencies and completion conditions. Distinguishes semantic matching from persistent grouping and evidence aggregation, and assigns ownership of asynchronous failure handling. |
-| E-F · First stretch | Records C→A at seven new nodes, B→C at four and A→D at one. Reuse still requires stable identities, source revisions, permissions and independent failure boundaries. |
-| E-G · Second stretch | Adds D to C+A at one node, A to B+C at five and C to A+D at three. Costs are incremental after the first stretch; creative outputs remain separate from factual evidence. |
-| G-E · Stretch review | Reviews all six expansion paths. It recommends safe retries, job separation, permission rechecks and preserved corrections so added capture, discussion or visuals cannot corrupt the base journey. |
+*Reviewed by G-A*
+
+#### Purpose
+
+Identify the problems most closely related to preserving and reflecting on dreams. The ranking uses documented participant frequency, with importance breaking ties, and explicitly treats that order as provisional.
+
+#### Main findings
+
+Five ranked problems remain: fading dream details (4/6 documented accounts); unanswered personal questions (3/6); unsettling dreams and reassurance needs (3/6); limited or discouraging responses (2/6); and sensitive content that is difficult to disclose (2/6). The proposal reports 6/6 for forgetting, while participant-level evidence supports four.
+
+#### Important distinctions
+
+Forgetting does not imply demand for a recording app. The opportunity is preserving dreams users care about. P3 does not value recording; P6 selectively shares interesting dreams. The broader unanswered-question problem includes P5, while explicit criticism of search or AI comes from P1 and P2. P4 seeks reassurance without reporting the same continuing effects as P1 and P3.
+
+#### Scope implication
+
+Relevant, private reflection and timely capture are the clearest opportunities. Continuity, fragmented recording, and pattern discovery are related gaps with less direct evidence. Sleep integration and visuals are proposed benefits rather than established pain points. Enjoyment can motivate use without dissatisfaction.
+
+#### Review outcome
+
+G-A led to small wording changes about motivation, uncertainty, emotional variation, and P5. The five-point structure and ranking remained intact.
+
+### E-B - Features and Desired User Value
+
+*Reviewed by G-B*
+
+#### Purpose
+
+Translate desired value into nine possible features. Preferences are inferred from needs and behaviors; participants did not rank the features. The proposed advantage is keeping capture, personal context, and later reflection together.
+
+#### Feature priorities
+
+The order is voice capture; personal reflection; private AI forum; pattern finder; searchable journal; image/video generation; optional recall questions; selective sharing and optional real community; and sleep integration. Close positions are approximate, not a delivery schedule.
+
+#### User-value connections
+
+Features address preserving meaningful dreams, understanding personal connections, feeling supported, discussing sensitive experiences privately, enjoying unusual experiences, and revisiting history. The forum combines varied perspectives and engagement, while pattern finding makes history useful over time. Neither format is directly validated by the interviews.
+
+#### Design boundaries
+
+Capture, journal, and reflection form the clearest core. A journal is valuable independently and should precede history-dependent features. Visuals are creative interpretations and can succeed through enjoyment without improved insight. Sleep integration has limited direct support. A real community and AI personas meet different social needs.
+
+#### Review outcome
+
+G-B prompted stronger caveats, explicit journal value, a forum-versus-chat comparison, and clearer continuity and interpretation claims. The nine-feature structure was retained.
+
+### G-A - Review of Pain-Point Identification
+
+*Feedback on E-A*
+
+#### Overall assessment
+
+The reviewer finds E-A usable and grounded. It separates participant evidence from proposed solutions, retains a conservative forgetting count, and distinguishes unresolved questions from explicit criticism of AI.
+
+#### Key criticisms
+
+Four reports of forgetting do not establish four willing users. Frequency should not determine product priority by itself. Emotional-distress language should distinguish lasting effects from a desire to understand nightmares. P5 offers an opportunity for richer responses, but the degree of dissatisfaction is unclear.
+
+#### Recommended adjustments
+
+Preserve personally meaningful dreams rather than treating all forgetting as a problem. Qualify the ranking and consider motivation and consequences. Narrow the distress statement and avoid claiming the app reduces fear. Recognize that enjoyable conversations and creativity are positive reasons to use the app.
+
+#### What was adopted
+
+E-A now says the counts describe experiences rather than app demand. Its ranking is provisional, P4 is distinguished from P1/P3, P5 is qualified, and creative enjoyment is acknowledged. These are targeted clarifications, not a rewrite.
+
+#### Resulting direction
+
+The review supports keeping the original pain-point inventory while improving the interpretation of frequency, user motivation, and emotional support.
+
+### G-B - Review of Feature Priorities
+
+*Feedback on E-B*
+
+#### Overall assessment
+
+The reviewer supports the connection between user value and concrete features. Plain English, inferred-demand labels, privacy distinctions, and low priority for sleep integration are strengths.
+
+#### Key criticisms
+
+The forum bundles several possible benefits into a relatively confident ranking. The journal deserves weight as a complete experience and dependency. A numbered list can imply precision absent from the evidence. The advantage over existing memos, messages, and general AI needs to be explicit.
+
+#### Recommended adjustments
+
+Compare private conversation with multiple AI personas. Treat capture, journal, and reflection as the core. Distinguish evidence strength from product priority, and show why combining capture, context, and reflection is useful. Keep creative enjoyment separate from claims of psychological insight.
+
+#### What was adopted
+
+E-B retains its order but calls it approximate and not a build sequence. It adds the journal’s standalone value, forum validation, and the continuity advantage. It explicitly avoids true-meaning claims and accepts creative enjoyment as a valid outcome.
+
+#### What was not adopted
+
+The suggested restructuring into new priority groups was not applied, preserving the requested document structure. The review informs E-B; it is not feedback on E-C.
+
+### E-C - Mobile App Design
+
+*Reviewed by G-C; finalized through E-D*
+
+#### Purpose
+
+Design a private mobile journal around capture, revisiting, reflection, and exploration. AI is optional: a user can save a fragment and leave. The original dream account remains separate from generated material.
+
+#### Functional levels
+
+Basic functionality manages dream records. Advanced functionality provides voice capture, summaries/tags, recall prompts, personal reflection, and sleep integration. Novel functionality supplies the private AI forum, pattern finder, and image/video studio.
+
+#### Software experience
+
+Four tabs organize Journal, Forum, Patterns, and Settings, with a prominent recording action. Voice/text saving precedes processing. Reflection begins with a user goal, uses permitted context, and allows corrections. Forum threads offer persona viewpoints. Patterns show source dreams and editable matches. Visuals are labeled creative interpretations.
+
+#### Privacy and reliability
+
+Records and conversations are private by default; sharing previews the selected output. Context used by AI is inspectable. Processing failures preserve source records. Deletion excludes records from retrieval and patterns and removes associated outputs; exports remain outside the app’s control.
+
+#### Review outcome
+
+G-C found the concept coherent but asked for a clearer recurring loop, sharper forum distinction, clearer personal-context management, and stronger hierarchy. E-C was preserved, and selected improvements were incorporated into E-D.
+
+### G-C - Review of Mobile App Design
+
+*Feedback on E-C; informs E-D*
+
+#### Overall assessment
+
+The reviewer values optional AI and separation of original records from generated content. The concern is that many reasonable features dilute the central reason to return.
+
+#### Product criticisms
+
+Connect morning capture to later reflection and eventual patterns. Distinguish the forum through simultaneous contrasting viewpoints. Avoid crowding the post-save state with AI actions. Define how personal notes, inferred context, and past conversations become permitted information.
+
+#### Architecture and scope suggestions
+
+Embed related dreams within records and reflection, not only a Patterns tab. Treat deletion of derived outputs and indexes as a system requirement. Add simple success indicators. De-emphasize sleep integration and video until core value is clear. Consider reducing permanent tabs.
+
+#### What was adopted in E-D
+
+The final design states a recurring loop, adds Done/Add details after saving, requires approval for suggested life notes, integrates related records, strengthens the forum, and adds consistency requirements and indicators of value.
+
+#### Selective decisions
+
+All seven final features and four tabs were retained. Forum supports resuming threads across sessions; sleep and video remain secondary capabilities, with images first. The review guided a new finalized exhibit rather than a direct rewrite of E-C.
+
+### E-D - Final Feature Specification
+
+*Finalizes E-C using selected G-C feedback*
+
+#### Product story
+
+DreamLog combines capture, personal context, and reflection in one lasting history. The optional loop is capture, save, return, reflect or create, then discover connections. A saved dream remains a complete use of the app.
+
+#### Final feature set
+
+Seven features span the three levels: dream journal/CRUD; voice capture and lightweight organization; personal reflection; sleep integration; private AI forum; pattern finder; and image/video studio. Privacy, context controls, and selective sharing are shared requirements.
+
+#### Cohesive design
+
+Journal is the home and dream detail is the common entry point. Forum collects resumable private AI threads. Patterns shows broader history. Post-save is intentionally simple. Confirmed life notes are distinct from AI suggestions. The forum presents contrasting viewpoints, and related dreams appear inside reflection and record detail.
+
+#### State and evidence
+
+Generated outputs stay separate from original accounts. Edits mark affected outputs as outdated; deletion excludes records and late results from restoring content. Pattern evidence comes from recorded accounts, not generated visuals. Context is controlled and inspectable, while sleep associations remain exploratory.
+
+#### Delivery and review role
+
+Capture, journal, and reflection come first; forum/images, patterns, sleep, and video extend them. E-D is the design context for G-D’s architectural review, not a separately reviewed scope calculation.
+
+### E-E - Base Scopes and Full Script Results
+
+*Architectural evaluation; reviewed through G-D*
+
+#### Purpose
+
+Record the supplied scope evaluation at target capacity T = 5, with three alternative base scopes and two sequential expansions per base. Basic CRUD and screens are outside the rigorous-feature count.
+
+#### Top three bases
+
+C discovers recurring dream patterns and inspectable evidence: score 35.0, weight 70, 6 nodes. B explores contrasting AI perspectives in a continued forum discussion: score 20.0, weight 40, 6 nodes. A combines capture, organized accounts, and personal reflection: score 16.7, weight 100, 10 nodes.
+
+#### Stretch selections
+
+For C, SG1 adds A with 7 nodes and SG2 adds visual generation D with 1. For B, SG1 adds C with 4 nodes and SG2 adds A with 5. For A, SG1 adds D with 1 node and SG2 adds C with 3. These are the recorded script selections, with SG2 calculated after SG1.
+
+#### Architecture interpretation
+
+Persistent AI job management serves capture and visual generation; history aggregation supports dream comparisons. Specialized APIs remain separate. Retrieval, permissions, provenance, and source consistency govern history-based AI. Matching proposes connections while grouping preserves accepted identities and corrections.
+
+#### Capacity and limits
+
+The reported bases have 6, 6, and 10 nodes against T = 5. The supplied script scores weight divided by one plus distance from T; it ranks proximity. Node costs measure new component types, not implementation effort.
+
+### G-D - Review of Architectural Node Classifications
+
+*Current review of E-E's C/B/A bases; E-C/E-D provide design context*
+
+#### Overall assessment
+
+The review evaluates the current C/B/A bases and finds credible components. C and B each have six nodes; A has ten.
+
+#### Capture and reflection
+
+For B, persona coordination and continued forum context require more than independent prompts and saved comments; personal-history retrieval is conditional if discussion can use only the current dream. For A, voice capture, history use, source links, and cross-session continuation need explicit completion conditions before all ten nodes can be called pivotal. Durable jobs need recovery and obsolete-result rejection.
+
+#### Pattern pipeline
+
+For C, distinguish semantic candidate matching, persistent corrected groups, and aggregation with supporting source IDs, revisions, dates, and excerpts. Define recurrence and sparse-history behavior. Filter excluded records and preserve corrections through recomputation; a stored count or tag alone is not a separate rigorous node.
+
+#### Applied architectural principles
+
+The review asks for each node's inputs, outputs, dependency, and completion step, and for named ownership of evidence, permissions, and asynchronous failures. Ordinary CRUD stays outside the rigorous-node count.
+
+### E-F - Stretch Goal 1
+
+*Current SG1 output; reviewed by G-E.*
+
+#### Purpose
+
+Describe the first extension for each alternative base. Costs are set differences from that base, not cumulative budgets or development estimates.
+
+#### Base C to A: 7 nodes
+
+The pattern base adds voice capture and continued reflection. New components are speech-to-text, microphone capture, response source linking, persistent AI jobs, reflection API, personal-context retrieval, and persistent conversation context. Pattern extraction and source controls are reused.
+
+#### Base B to C: 4 nodes
+
+The forum base adds semantic matching, persistent entity/theme grouping, history aggregation, and summary/tag extraction. Existing permissions and source consistency apply to pattern evidence as well as conversations.
+
+#### Base A to D: 1 node
+
+Capture and reflection already supply AI scene development, recoverable jobs, and version tracking. Visual generation adds its specialized API. Generated material remains separate from factual dream records and pattern evidence.
+
+#### State-management requirements
+
+Capture, conversations, patterns, and visuals need independent failure boundaries. Retries preserve stable identities and reject obsolete results. Permissions apply before AI processing and on resumption. Shared components require additional behavior and validation even when few new nodes are introduced.
+
+### E-G - Stretch Goal 2
+
+*Current sequential SG2 output; reviewed by G-E.*
+
+#### Purpose
+
+Describe the second extension after each first stretch goal is integrated. Each listed cost is incremental against the base plus SG1.
+
+#### Base C plus A to D: 1 node
+
+The combined history, capture, and reflection scope supplies scene development, job recovery, and source tracking. A visual-generation API adds creative expression. Delayed or cancelled jobs must not restore deleted records or become factual pattern input.
+
+#### Base B plus C to A: 5 nodes
+
+Add speech-to-text, microphone capture, response source linking, persistent AI jobs, and persistent one-to-one conversation context. Forum context and personal conversation context remain distinct components. Capture failures must not disable existing forum or pattern access.
+
+#### Base A plus D to C: 3 nodes
+
+Add semantic matching, persistent entity/theme grouping, and history aggregation. Existing extraction and source controls feed this pipeline. Accepted merges, splits, and rejected matches survive recomputation; evidence uses current permitted source accounts.
+
+#### Scope boundaries
+
+Low net-new counts reflect reuse, not completion of a whole user experience for free. Permissions, provenance, edit/delete handling, job isolation, and generated-content separation remain acceptance requirements. Sleep integration remains a separate optional feature, outside the reported winning expansions.
+
+### G-E - Review of Stretch-Goal Leverage
+
+*Current review of E-F and E-G*
+
+#### Overall assessment
+
+The review checks all six current expansion paths. The listed node additions are C: 7 then 1, B: 4 then 5, and A: 1 then 3. SG2 is incremental to Base + SG1.
+
+#### Capture and conversation risks
+
+C→A risks duplicate records, stale transcription, and blocked pattern evidence. B+C→A must separate forum threads from personal conversations. A→D and C+A→D need prompt revisions, recoverable visual jobs, and separate creative assets. Late results, retries, and shared queues must not damage the base journey.
+
+#### History and pattern risks
+
+B→C and A+D→C must keep persona speculation and visual details out of factual pattern evidence. Aggregation needs supporting source IDs and revisions, while recomputation preserves accepted group corrections. Edits, deletions, and permission changes must invalidate derived state without blocking direct history retrieval.
+
+#### Recommended changes
+
+G-E recommends stable identities and input revisions, safe retries, job separation, permission checks, explicit evidence eligibility, and failure isolation.
 
 ## Full Exhibits
 
