@@ -134,7 +134,7 @@ Honor Code and Peer-Review Pledge:
 We, the undersigned, [ HAVE ] received aid from one or more 
 LLMs or automated coding assistants on this submitted work. If we 
 received aid, the specific tools used were (specify models and versions):
-[**GPT-6.1-Sol** and **Claude Opus 5.5**]. Regardless of assistance, we fully understand 
+[**GPT-6.1-Sol**, **Claude Opus 5.5**, **Claude Fable 5.1**, **Claude Fable 5.2** and **Cursor**]. Regardless of assistance, we fully understand 
 and can defend all code and design choices within this submission. We 
 further stipulate that we have peer reviewed every file in the submitted
 project code base and confirm that every team member understands the 
